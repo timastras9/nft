@@ -1,0 +1,14 @@
+{
+  "name": "OS Wars: Dev Jokes",
+  "description": "A collection of hilarious Microsoft vs Linux jokes, curated for developers who've lived through the OS wars. Each NFT features a unique combination of characters, backgrounds, and programmer humor.",
+  "size": 1000,
+  "royaltyBps": 500,
+  "royaltyAddress": "",
+  "externalUrl": "",
+  "createdAt": "2025-01-01T00:00:00.000Z",
+  "status": "created",
+  "theme": {
+    "type": "joke-collection",
+    "categories": ["microsoft", "linux", "programming", "tech-humor"]
+  }
+}

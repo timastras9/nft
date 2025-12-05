@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFT Generator - Deploy</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🖼️ NFT Generator</div>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/collections">Collections</a>
+      <a href="/generate">Generate</a>
+      <a href="/deploy" class="active">Deploy</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Deploy to Ethereum</h1>
+
+    <div class="deploy-layout">
+      <div class="deploy-sidebar">
+        <div class="form-group">
+          <label for="collectionSelect">Select Collection</label>
+          <select id="collectionSelect" onchange="loadDeployStatus()">
+            <option value="">-- Select Collection --</option>
+          </select>
+        </div>
+
+        <div id="deployInfo" style="display: none;">
+          <h3>Collection Status</h3>
+          <div class="status-checklist">
+            <div class="status-item" id="statusGenerated">
+              <span class="status-icon">○</span>
+              <span>NFTs Generated</span>
+            </div>
+            <div class="status-item" id="statusUploaded">
+              <span class="status-icon">○</span>
+              <span>Uploaded to IPFS</span>
+            </div>
+            <div class="status-item" id="statusDeployed">
+              <span class="status-icon">○</span>
+              <span>Contract Deployed</span>
+            </div>
+          </div>
+
+          <div id="ipfsSection" class="deploy-section">
+            <h3>IPFS Upload</h3>
+            <p>Upload images and metadata to your Spaceship IPFS node.</p>
+            <button class="btn btn-primary btn-block" onclick="uploadToIPFS()">
+              Upload to IPFS
+            </button>
+          </div>
+
+          <div id="deploySection" class="deploy-section">
+            <h3>Deploy Contract</h3>
+            <div class="form-group">
+              <label for="symbol">Token Symbol</label>
+              <input type="text" id="symbol" placeholder="NFT" maxlength="5">
+            </div>
+            <div class="form-group">
+              <label for="mintPrice">Mint Price (ETH)</label>
+              <input type="number" id="mintPrice" value="0.01" min="0" step="0.001">
+            </div>
+            <div id="gasEstimate" class="gas-estimate"></div>
+            <button class="btn btn-primary btn-block" onclick="prepareDeployment()">
+              Prepare Deployment
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deploy-main">
+        <div id="deploymentStatus" class="deployment-status">
+          <h3>Deployment Instructions</h3>
+          <ol>
+            <li><strong>Generate</strong> your NFT collection (images + metadata)</li>
+            <li><strong>Upload</strong> to IPFS via your Spaceship server</li>
+            <li><strong>Configure</strong> your .env with PRIVATE_KEY and RPC URL</li>
+            <li><strong>Deploy</strong> using the CLI command shown below</li>
+          </ol>
+        </div>
+
+        <div id="deployCommand" class="command-box" style="display: none;">
+          <h4>Deploy Command</h4>
+          <pre id="commandText"></pre>
+          <button class="btn btn-secondary" onclick="copyCommand()">Copy</button>
+        </div>
+
+        <div id="contractInfo" class="contract-info" style="display: none;">
+          <h3>Deployed Contract</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">Address:</span>
+              <span id="contractAddress"></span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Network:</span>
+              <span id="contractNetwork"></span>
+            </div>
+          </div>
+          <div class="contract-links">
+            <a id="etherscanLink" href="#" target="_blank" class="btn btn-secondary">View on Etherscan</a>
+            <a id="openseaLink" href="#" target="_blank" class="btn btn-primary">View on OpenSea</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/deploy.js"></script>
+</body>
+</html>

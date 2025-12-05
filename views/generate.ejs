@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFT Generator - Generate</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🖼️ NFT Generator</div>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/collections">Collections</a>
+      <a href="/generate" class="active">Generate</a>
+      <a href="/deploy">Deploy</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Generate NFTs</h1>
+
+    <div class="generate-layout">
+      <div class="generate-sidebar">
+        <div class="form-group">
+          <label for="collectionSelect">Select Collection</label>
+          <select id="collectionSelect" onchange="loadCollection()">
+            <option value="">-- Select Collection --</option>
+          </select>
+        </div>
+
+        <div id="collectionInfo" style="display: none;">
+          <h3>Collection Info</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">Name:</span>
+              <span id="infoName"></span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Size:</span>
+              <span id="infoSize"></span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Generated:</span>
+              <span id="infoGenerated"></span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Status:</span>
+              <span id="infoStatus"></span>
+            </div>
+          </div>
+
+          <h3>Layers</h3>
+          <div id="layersList" class="layers-list"></div>
+
+          <h3>Generate</h3>
+          <div class="form-group">
+            <label for="generateSize">Number to Generate</label>
+            <input type="number" id="generateSize" value="100" min="1" max="10000">
+          </div>
+          <button class="btn btn-primary btn-block" onclick="generateCollection()">
+            Generate Collection
+          </button>
+          <button class="btn btn-secondary btn-block" onclick="previewRandom()">
+            Preview Random
+          </button>
+        </div>
+      </div>
+
+      <div class="generate-preview">
+        <h3>Preview</h3>
+        <div id="previewArea" class="preview-area">
+          <p>Select a collection to preview generated NFTs</p>
+        </div>
+        <div id="previewTraits" class="preview-traits"></div>
+      </div>
+    </div>
+
+    <div id="generateProgress" class="progress-section" style="display: none;">
+      <h3>Generating...</h3>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div id="progressText">0%</div>
+    </div>
+  </main>
+
+  <script src="/js/generate.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "nft-generator-server",
+  "version": "1.0.0",
+  "description": "Local NFT server for generating and deploying collections to OpenSea",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "generate": "node src/scripts/generate.js",
+    "deploy": "npx hardhat run src/scripts/deploy.js --network mainnet",
+    "deploy:goerli": "npx hardhat run src/scripts/deploy.js --network goerli",
+    "compile": "npx hardhat compile",
+    "upload": "node src/scripts/upload-ipfs.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^2.0.0",
+    "sharp": "^0.33.1",
+    "@napi-rs/canvas": "^0.1.56",
+    "kubo-rpc-client": "^4.0.0",
+    "ethers": "^6.9.0",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.9",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "hardhat": "^2.19.2",
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@openzeppelin/contracts": "^5.0.1"
+  }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFT Generator - Collections</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🖼️ NFT Generator</div>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/collections" class="active">Collections</a>
+      <a href="/generate">Generate</a>
+      <a href="/deploy">Deploy</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Collections</h1>
+      <button class="btn btn-primary" onclick="showCreateModal()">+ New Collection</button>
+    </div>
+
+    <div id="collectionsList" class="collections-grid">
+      Loading...
+    </div>
+  </main>
+
+  <!-- Create Collection Modal -->
+  <div id="createModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create New Collection</h2>
+        <button class="modal-close" onclick="hideCreateModal()">&times;</button>
+      </div>
+      <form id="createForm" onsubmit="createCollection(event)">
+        <div class="form-group">
+          <label for="name">Collection Name *</label>
+          <input type="text" id="name" name="name" required placeholder="My NFT Collection">
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="3" placeholder="Describe your collection..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="size">Collection Size</label>
+            <input type="number" id="size" name="size" value="10000" min="1" max="100000">
+          </div>
+          <div class="form-group">
+            <label for="royaltyBps">Royalty %</label>
+            <input type="number" id="royaltyBps" name="royaltyBps" value="5" min="0" max="10" step="0.5">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="royaltyAddress">Royalty Address</label>
+          <input type="text" id="royaltyAddress" name="royaltyAddress" placeholder="0x...">
+        </div>
+        <div class="form-group">
+          <label for="externalUrl">External URL</label>
+          <input type="url" id="externalUrl" name="externalUrl" placeholder="https://myproject.com">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="hideCreateModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Collection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/collections.js"></script>
+</body>
+</html>

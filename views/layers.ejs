@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFT Generator - Layers</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🖼️ NFT Generator</div>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/collections">Collections</a>
+      <a href="/generate">Generate</a>
+      <a href="/deploy">Deploy</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Layer Manager</h1>
+
+    <div class="layers-info">
+      <h2>How Layers Work</h2>
+      <p>Layers are combined from bottom to top to create unique NFTs. Each layer folder contains trait variations.</p>
+
+      <h3>Folder Structure</h3>
+      <pre class="code-block">
+collections/
+  your-collection/
+    layers/
+      01_background/
+        blue#30.png        (30% rarity weight)
+        red#50.png         (50% rarity weight)
+        gold#20.png        (20% rarity weight)
+      02_body/
+        human.png          (100% default weight)
+        robot#10.png       (10% rarity weight)
+      03_eyes/
+        normal.png
+        laser#5.png
+      04_accessory/
+        none#70.png
+        hat#20.png
+        crown#10.png
+      </pre>
+
+      <h3>Rarity Weights</h3>
+      <p>Add <code>#weight</code> to filename to set rarity. Higher = more common. Default is 100.</p>
+
+      <h3>Layer Order</h3>
+      <p>Prefix folders with numbers (01_, 02_, etc.) to control stacking order.</p>
+    </div>
+
+    <div class="form-group">
+      <label for="collectionSelect">View Collection Layers</label>
+      <select id="collectionSelect" onchange="loadLayers()">
+        <option value="">-- Select Collection --</option>
+      </select>
+    </div>
+
+    <div id="layersView" class="layers-view"></div>
+  </main>
+
+  <script src="/js/layers.js"></script>
+</body>
+</html>

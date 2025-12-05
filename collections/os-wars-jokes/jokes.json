@@ -1,0 +1,354 @@
+{
+  "jokes": [
+    {
+      "id": 1,
+      "category": "microsoft",
+      "setup": "Why did the Windows user go to therapy?",
+      "punchline": "Too many unresolved issues.",
+      "character": "windows"
+    },
+    {
+      "id": 2,
+      "category": "linux",
+      "setup": "Why do Linux users prefer dark mode?",
+      "punchline": "Because light attracts bugs.",
+      "character": "linux"
+    },
+    {
+      "id": 3,
+      "category": "microsoft",
+      "setup": "What's a Windows PC's favorite song?",
+      "punchline": "\"Crash\" by Dave Matthews Band.",
+      "character": "windows"
+    },
+    {
+      "id": 4,
+      "category": "linux",
+      "setup": "How do Linux admins make coffee?",
+      "punchline": "sudo make coffee",
+      "character": "linux"
+    },
+    {
+      "id": 5,
+      "category": "microsoft",
+      "setup": "Why did Microsoft go to the doctor?",
+      "punchline": "Because they had too many Windows.",
+      "character": "windows"
+    },
+    {
+      "id": 6,
+      "category": "linux",
+      "setup": "Why is Linux so reliable at parties?",
+      "punchline": "It never crashes, but it might fork.",
+      "character": "linux"
+    },
+    {
+      "id": 7,
+      "category": "microsoft",
+      "setup": "What does Windows say to Linux?",
+      "punchline": "I've got 99 problems and they're all updates.",
+      "character": "windows"
+    },
+    {
+      "id": 8,
+      "category": "linux",
+      "setup": "Why do Linux users never get locked out?",
+      "punchline": "They always have the root password.",
+      "character": "linux"
+    },
+    {
+      "id": 9,
+      "category": "microsoft",
+      "setup": "What's Windows 11's favorite exercise?",
+      "punchline": "Running... in circles.",
+      "character": "windows"
+    },
+    {
+      "id": 10,
+      "category": "linux",
+      "setup": "Why did the developer switch to Linux?",
+      "punchline": "They wanted a relationship with no strings attached.",
+      "character": "linux"
+    },
+    {
+      "id": 11,
+      "category": "microsoft",
+      "setup": "Why is Windows like a magician?",
+      "punchline": "Your files disappear after every update.",
+      "character": "windows"
+    },
+    {
+      "id": 12,
+      "category": "linux",
+      "setup": "What's a Linux user's pickup line?",
+      "punchline": "Are you a sudo command? Because you have permission to do anything.",
+      "character": "linux"
+    },
+    {
+      "id": 13,
+      "category": "microsoft",
+      "setup": "Why did Clippy get fired?",
+      "punchline": "Nobody wanted help writing letters anymore.",
+      "character": "windows"
+    },
+    {
+      "id": 14,
+      "category": "linux",
+      "setup": "How many Linux users does it take to change a lightbulb?",
+      "punchline": "One, but they'll compile their own bulb from source.",
+      "character": "linux"
+    },
+    {
+      "id": 15,
+      "category": "microsoft",
+      "setup": "What's Windows Defender's real job?",
+      "punchline": "Defending the right to spontaneously restart.",
+      "character": "windows"
+    },
+    {
+      "id": 16,
+      "category": "linux",
+      "setup": "Why do Linux users make great partners?",
+      "punchline": "They believe in open relationships.",
+      "character": "linux"
+    },
+    {
+      "id": 17,
+      "category": "microsoft",
+      "setup": "What's the scariest thing about Windows?",
+      "punchline": "The blue screen isn't a myth.",
+      "character": "windows"
+    },
+    {
+      "id": 18,
+      "category": "linux",
+      "setup": "Why is vim like Hotel California?",
+      "punchline": "You can check out anytime you like, but you can never :wq!",
+      "character": "linux"
+    },
+    {
+      "id": 19,
+      "category": "microsoft",
+      "setup": "Why did Microsoft create Edge?",
+      "punchline": "They needed something to download Chrome with.",
+      "character": "windows"
+    },
+    {
+      "id": 20,
+      "category": "linux",
+      "setup": "What's a Linux sysadmin's favorite horror movie?",
+      "punchline": "Permission Denied.",
+      "character": "linux"
+    },
+    {
+      "id": 21,
+      "category": "microsoft",
+      "setup": "Why doesn't Windows work out?",
+      "punchline": "It can't even handle a few open windows.",
+      "character": "windows"
+    },
+    {
+      "id": 22,
+      "category": "linux",
+      "setup": "Why did the kernel panic?",
+      "punchline": "It saw the systemd.",
+      "character": "linux"
+    },
+    {
+      "id": 23,
+      "category": "microsoft",
+      "setup": "What's Windows' favorite food?",
+      "punchline": "Spam.",
+      "character": "windows"
+    },
+    {
+      "id": 24,
+      "category": "linux",
+      "setup": "Why do Linux users look calm in emergencies?",
+      "punchline": "They're used to handling kill signals.",
+      "character": "linux"
+    },
+    {
+      "id": 25,
+      "category": "microsoft",
+      "setup": "Why is Windows like a bad relationship?",
+      "punchline": "Constant reboots and unexpected shutdowns.",
+      "character": "windows"
+    },
+    {
+      "id": 26,
+      "category": "linux",
+      "setup": "What do you call a Linux user in a Windows shop?",
+      "punchline": "A penguin in a glass house.",
+      "character": "linux"
+    },
+    {
+      "id": 27,
+      "category": "microsoft",
+      "setup": "Why did the developer refuse Windows?",
+      "punchline": "They didn't want to pay for bugs.",
+      "character": "windows"
+    },
+    {
+      "id": 28,
+      "category": "linux",
+      "setup": "What's a Linux terminal's love language?",
+      "punchline": "Commands.",
+      "character": "linux"
+    },
+    {
+      "id": 29,
+      "category": "microsoft",
+      "setup": "Why did Cortana break up with Siri?",
+      "punchline": "She couldn't handle the constant crashes.",
+      "character": "windows"
+    },
+    {
+      "id": 30,
+      "category": "linux",
+      "setup": "Why did the Linux user bring a ladder?",
+      "punchline": "To reach the root directory.",
+      "character": "linux"
+    },
+    {
+      "id": 31,
+      "category": "microsoft",
+      "setup": "What's the Windows update philosophy?",
+      "punchline": "Surprise! Time to restart!",
+      "character": "windows"
+    },
+    {
+      "id": 32,
+      "category": "linux",
+      "setup": "How does a Linux user greet their friends?",
+      "punchline": "grep hello /etc/friends",
+      "character": "linux"
+    },
+    {
+      "id": 33,
+      "category": "microsoft",
+      "setup": "Why is Windows ME still remembered?",
+      "punchline": "Some traumas never heal.",
+      "character": "windows"
+    },
+    {
+      "id": 34,
+      "category": "linux",
+      "setup": "Why do Linux servers never sleep?",
+      "punchline": "They're always running daemons.",
+      "character": "linux"
+    },
+    {
+      "id": 35,
+      "category": "microsoft",
+      "setup": "What's Windows' favorite game?",
+      "punchline": "Hide and seek with your files.",
+      "character": "windows"
+    },
+    {
+      "id": 36,
+      "category": "linux",
+      "setup": "What's the difference between Linux and a teenager?",
+      "punchline": "Linux actually listens when you tell it to shutdown.",
+      "character": "linux"
+    },
+    {
+      "id": 37,
+      "category": "microsoft",
+      "setup": "Why did the PC go to the bar?",
+      "punchline": "To get a better connection.",
+      "character": "windows"
+    },
+    {
+      "id": 38,
+      "category": "linux",
+      "setup": "What's the Linux user's greatest fear?",
+      "punchline": "dependency hell",
+      "character": "linux"
+    },
+    {
+      "id": 39,
+      "category": "microsoft",
+      "setup": "How does Windows count sheep?",
+      "punchline": "Blue Screen 1, Blue Screen 2...",
+      "character": "windows"
+    },
+    {
+      "id": 40,
+      "category": "linux",
+      "setup": "Why did the sysadmin go broke?",
+      "punchline": "He spent all his money on RAM to compile Gentoo.",
+      "character": "linux"
+    },
+    {
+      "id": 41,
+      "category": "microsoft",
+      "setup": "What's Windows' New Year resolution?",
+      "punchline": "To finally finish updating.",
+      "character": "windows"
+    },
+    {
+      "id": 42,
+      "category": "linux",
+      "setup": "Why is the Arch user always tired?",
+      "punchline": "They've been configuring WiFi since 2015.",
+      "character": "linux"
+    },
+    {
+      "id": 43,
+      "category": "microsoft",
+      "setup": "What did Windows say after crashing?",
+      "punchline": "We're collecting some error info... forever.",
+      "character": "windows"
+    },
+    {
+      "id": 44,
+      "category": "linux",
+      "setup": "Why do GNU fans make bad DJs?",
+      "punchline": "They insist you call it GNU/beat.",
+      "character": "linux"
+    },
+    {
+      "id": 45,
+      "category": "microsoft",
+      "setup": "What's the Microsoft store's best product?",
+      "punchline": "The Windows Subsystem for Linux.",
+      "character": "windows"
+    },
+    {
+      "id": 46,
+      "category": "linux",
+      "setup": "Why did the Ubuntu user cross the road?",
+      "punchline": "sudo get to the other side",
+      "character": "linux"
+    },
+    {
+      "id": 47,
+      "category": "microsoft",
+      "setup": "Why can't Windows find anything?",
+      "punchline": "Search indexing is still 47% complete.",
+      "character": "windows"
+    },
+    {
+      "id": 48,
+      "category": "linux",
+      "setup": "How do you know someone uses Arch?",
+      "punchline": "Don't worry, they'll tell you.",
+      "character": "linux"
+    },
+    {
+      "id": 49,
+      "category": "microsoft",
+      "setup": "What's Bill Gates' favorite key combo?",
+      "punchline": "Ctrl+Alt+Del, the only thing that actually works.",
+      "character": "windows"
+    },
+    {
+      "id": 50,
+      "category": "linux",
+      "setup": "Why is rm -rf like divorce?",
+      "punchline": "It's fast, permanent, and you'll regret it.",
+      "character": "linux"
+    }
+  ]
+}

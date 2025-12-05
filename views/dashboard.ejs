@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFT Generator - Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🖼️ NFT Generator</div>
+    <div class="nav-links">
+      <a href="/" class="active">Dashboard</a>
+      <a href="/collections">Collections</a>
+      <a href="/generate">Generate</a>
+      <a href="/deploy">Deploy</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>NFT Generator Dashboard</h1>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Collections</h3>
+        <div class="stat-value" id="collectionCount">-</div>
+      </div>
+      <div class="stat-card">
+        <h3>IPFS Status</h3>
+        <div class="stat-value" id="ipfsStatus">Checking...</div>
+      </div>
+      <div class="stat-card">
+        <h3>Network</h3>
+        <div class="stat-value">Ethereum</div>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>Quick Actions</h2>
+      <div class="action-grid">
+        <a href="/collections" class="action-card">
+          <span class="action-icon">📁</span>
+          <span>Create Collection</span>
+        </a>
+        <a href="/generate" class="action-card">
+          <span class="action-icon">🎨</span>
+          <span>Generate Art</span>
+        </a>
+        <a href="/deploy" class="action-card">
+          <span class="action-icon">🚀</span>
+          <span>Deploy Contract</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Recent Collections</h2>
+      <div id="recentCollections" class="collection-list">
+        Loading...
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Workflow</h2>
+      <div class="workflow">
+        <div class="workflow-step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Create Collection</h4>
+            <p>Set name, description, size, and royalties</p>
+          </div>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Add Layers</h4>
+            <p>Upload trait images to layers folder</p>
+          </div>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Generate</h4>
+            <p>Create unique NFTs from trait combinations</p>
+          </div>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Upload to IPFS</h4>
+            <p>Pin images and metadata on Spaceship</p>
+          </div>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h4>Deploy</h4>
+            <p>Deploy smart contract to Ethereum</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
