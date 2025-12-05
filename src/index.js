@@ -10,6 +10,7 @@ import generatorRoutes from './routes/generator.js';
 import ipfsRoutes from './routes/ipfs.js';
 import deployRoutes from './routes/deploy.js';
 import jokesRoutes from './routes/jokes.js';
+import grokRoutes from './routes/grok.js';
 
 dotenv.config();
 
@@ -35,6 +36,7 @@ app.use('/api/generator', generatorRoutes);
 app.use('/api/ipfs', ipfsRoutes);
 app.use('/api/deploy', deployRoutes);
 app.use('/api/jokes', jokesRoutes);
+app.use('/api/grok', grokRoutes);
 
 // Main dashboard
 app.get('/', (req, res) => {
