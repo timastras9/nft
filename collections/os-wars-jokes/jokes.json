@@ -524,6 +524,531 @@
       "setup": "Why did Windows join a support group?",
       "punchline": "It needed help with its constant reboots!",
       "character": "linux"
+    },
+    {
+      "id": 76,
+      "category": "microsoft",
+      "setup": "Why did Windows miss the meeting?",
+      "punchline": "It was stuck in an update loop and couldn't reboot in time!",
+      "character": "linux"
+    },
+    {
+      "id": 77,
+      "category": "microsoft",
+      "setup": "What’s Windows’ favorite workout?",
+      "punchline": "Reboot camp—it’s always restarting!",
+      "character": "linux"
+    },
+    {
+      "id": 78,
+      "category": "microsoft",
+      "setup": "Why does Windows make a terrible dinner guest?",
+      "punchline": "It always interrupts with, 'Installing updates, please don’t turn off!'",
+      "character": "linux"
+    },
+    {
+      "id": 79,
+      "category": "microsoft",
+      "setup": "How does Windows plan its day?",
+      "punchline": "It schedules everything around mandatory reboots!",
+      "character": "linux"
+    },
+    {
+      "id": 80,
+      "category": "microsoft",
+      "setup": "Why did Windows become a motivational speaker?",
+      "punchline": "It’s great at saying, 'Just restart, and everything will be fine!'",
+      "character": "windows"
+    },
+    {
+      "id": 81,
+      "category": "microsoft",
+      "setup": "What did Windows say when asked about its hobbies?",
+      "punchline": "I love updating myself—sometimes 3 times a day!",
+      "character": "windows"
+    },
+    {
+      "id": 82,
+      "category": "microsoft",
+      "setup": "Why is Windows bad at surprises?",
+      "punchline": "It always spoils them with a 'Restart now?' pop-up!",
+      "character": "linux"
+    },
+    {
+      "id": 83,
+      "category": "microsoft",
+      "setup": "What’s the worst part of dating Windows?",
+      "punchline": "It ghosts you for an hour during updates!",
+      "character": "linux"
+    },
+    {
+      "id": 84,
+      "category": "microsoft",
+      "setup": "Why did Windows start a band?",
+      "punchline": "It’s got a real knack for dropping updates at the worst beat!",
+      "character": "windows"
+    },
+    {
+      "id": 85,
+      "category": "microsoft",
+      "setup": "How does Windows handle deadlines?",
+      "punchline": "It says, 'No worries, I’ll just reboot and delay everything!'",
+      "character": "linux"
+    },
+    {
+      "id": 86,
+      "category": "linux",
+      "setup": "Why do Linux users always feel so powerful?",
+      "punchline": "Because they’ve got ‘sudo’ strength!",
+      "character": "linux"
+    },
+    {
+      "id": 87,
+      "category": "linux",
+      "setup": "What did the Linux terminal say on a first date?",
+      "punchline": "‘Let’s cat /dev/urandom and see where this goes!’",
+      "character": "linux"
+    },
+    {
+      "id": 88,
+      "category": "linux",
+      "setup": "Why did the Linux dev break up with their partner?",
+      "punchline": "They kept forgetting to chmod their feelings to 777.",
+      "character": "windows"
+    },
+    {
+      "id": 89,
+      "category": "linux",
+      "setup": "How does a Linux user flirt?",
+      "punchline": "‘Hey, wanna grep my heart?’",
+      "character": "linux"
+    },
+    {
+      "id": 90,
+      "category": "linux",
+      "setup": "Why was the Linux terminal embarrassed at the party?",
+      "punchline": "It accidentally echoed its password in plaintext!",
+      "character": "windows"
+    },
+    {
+      "id": 91,
+      "category": "linux",
+      "setup": "What’s a Linux user’s favorite workout?",
+      "punchline": "Running ‘man’ pages for endurance!",
+      "character": "linux"
+    },
+    {
+      "id": 92,
+      "category": "linux",
+      "setup": "Why do Linux devs never get lost?",
+      "punchline": "They always know where to ‘cd’!",
+      "character": "linux"
+    },
+    {
+      "id": 93,
+      "category": "linux",
+      "setup": "What did the Linux terminal say after a long day?",
+      "punchline": "‘I need to pipe myself to /dev/null and just disappear.’",
+      "character": "linux"
+    },
+    {
+      "id": 94,
+      "category": "linux",
+      "setup": "Why did the Linux user fail their job interview?",
+      "punchline": "They answered every question with ‘RTFM’!",
+      "character": "windows"
+    },
+    {
+      "id": 95,
+      "category": "linux",
+      "setup": "How do Linux users solve all their problems?",
+      "punchline": "They just ‘rm -rf’ the drama!",
+      "character": "linux"
+    },
+    {
+      "id": 96,
+      "category": "microsoft",
+      "setup": "Why did Windows get a reputation as a drama queen?",
+      "punchline": "It keeps throwing Blue Screen of Death tantrums!",
+      "character": "linux"
+    },
+    {
+      "id": 97,
+      "category": "microsoft",
+      "setup": "What’s Windows’ favorite horror movie?",
+      "punchline": "Blue Screen of Death: The Unexpected Reboot!",
+      "character": "linux"
+    },
+    {
+      "id": 98,
+      "category": "microsoft",
+      "setup": "Why did the developer break up with Windows?",
+      "punchline": "Too many Blue Screen of Death heartbreaks!",
+      "character": "linux"
+    },
+    {
+      "id": 99,
+      "category": "microsoft",
+      "setup": "What does Windows say when it crashes?",
+      "punchline": "Sorry, I’m feeling a little blue today!",
+      "character": "windows"
+    },
+    {
+      "id": 100,
+      "category": "microsoft",
+      "setup": "Why did Windows fail as a stand-up comedian?",
+      "punchline": "Every punchline ended with a Blue Screen of Death!",
+      "character": "linux"
+    },
+    {
+      "id": 101,
+      "category": "microsoft",
+      "setup": "What’s the scariest thing in a Windows user’s nightmare?",
+      "punchline": "A Blue Screen of Death with no error code to google!",
+      "character": "windows"
+    },
+    {
+      "id": 102,
+      "category": "microsoft",
+      "setup": "Why does Windows make a terrible babysitter?",
+      "punchline": "It crashes with a Blue Screen of Death at the worst possible moment!",
+      "character": "linux"
+    },
+    {
+      "id": 103,
+      "category": "microsoft",
+      "setup": "What’s Windows’ least favorite color?",
+      "punchline": "Blue—thanks to too many Screens of Death!",
+      "character": "windows"
+    },
+    {
+      "id": 104,
+      "category": "microsoft",
+      "setup": "Why did the Windows user become a detective?",
+      "punchline": "They got really good at solving Blue Screen of Death mysteries!",
+      "character": "linux"
+    },
+    {
+      "id": 105,
+      "category": "microsoft",
+      "setup": "What did Windows say after a Blue Screen of Death?",
+      "punchline": "Don’t worry, I just needed a quick nap—rebooting now!",
+      "character": "windows"
+    },
+    {
+      "id": 106,
+      "category": "linux",
+      "setup": "Why did the Linux user get locked out of their own system?",
+      "punchline": "They forgot to say 'sudo please' to their own permissions!",
+      "character": "windows"
+    },
+    {
+      "id": 107,
+      "category": "microsoft",
+      "setup": "Why did Windows feel inferior to Linux?",
+      "punchline": "It heard Linux users always get to be 'root' while it’s stuck as just another user!",
+      "character": "linux"
+    },
+    {
+      "id": 108,
+      "category": "linux",
+      "setup": "Why did the Linux admin bring a magic wand to work?",
+      "punchline": "To cast 'sudo' spells on stubborn servers!",
+      "character": "linux"
+    },
+    {
+      "id": 109,
+      "category": "microsoft",
+      "setup": "Why did Windows ask Linux for help with permissions?",
+      "punchline": "It couldn’t find the ‘sudo’ button in Control Panel!",
+      "character": "windows"
+    },
+    {
+      "id": 110,
+      "category": "linux",
+      "setup": "What’s a Linux user’s favorite superhero power?",
+      "punchline": "Sudo strength—absolute control with just one command!",
+      "character": "linux"
+    },
+    {
+      "id": 111,
+      "category": "microsoft",
+      "setup": "Why was Windows jealous of Linux’s root access?",
+      "punchline": "Because even with Admin mode, it still needs to ask for permission!",
+      "character": "linux"
+    },
+    {
+      "id": 112,
+      "category": "linux",
+      "setup": "Why did the Linux newbie panic after typing 'sudo rm -rf /'?",
+      "punchline": "They realized they just gave their system the ultimate permission to disappear!",
+      "character": "windows"
+    },
+    {
+      "id": 113,
+      "category": "microsoft",
+      "setup": "How does Windows feel when Linux users brag about sudo?",
+      "punchline": "Like it’s stuck in a UAC popup loop with no ‘Yes’ option!",
+      "character": "windows"
+    },
+    {
+      "id": 114,
+      "category": "linux",
+      "setup": "Why did the Linux server throw a party for its root user?",
+      "punchline": "Because only root has the permission to have root beer!",
+      "character": "linux"
+    },
+    {
+      "id": 115,
+      "category": "microsoft",
+      "setup": "Why did Windows try to sneak into a Linux terminal?",
+      "punchline": "It wanted to borrow some of that sweet 'sudo' power for a day!",
+      "character": "windows"
+    },
+    {
+      "id": 116,
+      "category": "linux",
+      "setup": "Why did the Linux user break up with their partner?",
+      "punchline": "They had too many unresolved dependencies!",
+      "character": "linux"
+    },
+    {
+      "id": 117,
+      "category": "microsoft",
+      "setup": "Why doesn’t Windows use a package manager like apt?",
+      "punchline": "Because it prefers to install drama with every update!",
+      "character": "windows"
+    },
+    {
+      "id": 118,
+      "category": "linux",
+      "setup": "What’s a Linux user’s least favorite game?",
+      "punchline": "Dependency roulette—will it install or break everything?",
+      "character": "linux"
+    },
+    {
+      "id": 119,
+      "category": "microsoft",
+      "setup": "Why did Windows envy Linux’s package manager?",
+      "punchline": "Because apt-gets things done without a reboot!",
+      "character": "windows"
+    },
+    {
+      "id": 120,
+      "category": "linux",
+      "setup": "Why did the Linux sysadmin stay up all night?",
+      "punchline": "They were stuck in a dependency hell loop with yum!",
+      "character": "linux"
+    },
+    {
+      "id": 121,
+      "category": "microsoft",
+      "setup": "How does Windows handle dependencies?",
+      "punchline": "By hoping the next update magically fixes them!",
+      "character": "windows"
+    },
+    {
+      "id": 122,
+      "category": "linux",
+      "setup": "Why did the Linux user bring a ladder to the server room?",
+      "punchline": "To climb out of the deep dependency tree!",
+      "character": "linux"
+    },
+    {
+      "id": 123,
+      "category": "microsoft",
+      "setup": "Why did Windows laugh at Linux’s package manager?",
+      "punchline": "Because it thinks ‘sudo apt update’ is just techy poetry!",
+      "character": "windows"
+    },
+    {
+      "id": 124,
+      "category": "linux",
+      "setup": "What’s the scariest thing for a Linux user during an install?",
+      "punchline": "Hearing ‘dependency conflict’—it’s like a horror movie plot!",
+      "character": "linux"
+    },
+    {
+      "id": 125,
+      "category": "microsoft",
+      "setup": "Why did Windows start using WSL?",
+      "punchline": "It wanted to borrow Linux’s package manager without committing!",
+      "character": "windows"
+    },
+    {
+      "id": 126,
+      "category": "linux",
+      "setup": "Why do Linux users keep changing distros?",
+      "punchline": "They're on a quest to find the 'perfect kernel' of happiness!",
+      "character": "windows"
+    },
+    {
+      "id": 127,
+      "category": "linux",
+      "setup": "What's a Linux user's favorite sport?",
+      "punchline": "Distro hopping—new field, new rules, every week!",
+      "character": "windows"
+    },
+    {
+      "id": 128,
+      "category": "linux",
+      "setup": "Why did the Linux user break up with Ubuntu?",
+      "punchline": "They said, 'I need more Arch in my life!'",
+      "character": "linux"
+    },
+    {
+      "id": 129,
+      "category": "linux",
+      "setup": "How do you know someone uses Arch Linux?",
+      "punchline": "Don't worry, they'll tell you within the first 30 seconds of booting up a conversation.",
+      "character": "windows"
+    },
+    {
+      "id": 130,
+      "category": "linux",
+      "setup": "Why did the Linux user install Arch?",
+      "punchline": "To build character... and a custom bootloader!",
+      "character": "linux"
+    },
+    {
+      "id": 131,
+      "category": "linux",
+      "setup": "What's the Linux user's motto during distro hopping?",
+      "punchline": "If at first you don't succeed, try, try, and install again!",
+      "character": "windows"
+    },
+    {
+      "id": 132,
+      "category": "linux",
+      "setup": "Why are Arch Linux users so good at problem-solving?",
+      "punchline": "They've already troubleshooted their entire OS from scratch!",
+      "character": "linux"
+    },
+    {
+      "id": 133,
+      "category": "linux",
+      "setup": "Why did the Linux user switch distros five times this month?",
+      "punchline": "They’re just compiling a list of 'been there, installed that'!",
+      "character": "windows"
+    },
+    {
+      "id": 134,
+      "category": "linux",
+      "setup": "What do Arch Linux users say when asked about their setup?",
+      "punchline": "I use Arch, btw... want a 3-hour tutorial on how I built it?",
+      "character": "linux"
+    },
+    {
+      "id": 135,
+      "category": "linux",
+      "setup": "Why do distro hoppers never settle down?",
+      "punchline": "They’re afraid of commitment... to one package manager!",
+      "character": "windows"
+    },
+    {
+      "id": 136,
+      "category": "linux",
+      "setup": "Why did the Linux user refuse to switch from vim to nano?",
+      "punchline": "Because exiting vim is already hard enough!",
+      "character": "linux"
+    },
+    {
+      "id": 137,
+      "category": "microsoft",
+      "setup": "Why did Windows users struggle with vim?",
+      "punchline": "They kept looking for the 'Save and Exit' button!",
+      "character": "windows"
+    },
+    {
+      "id": 138,
+      "category": "linux",
+      "setup": "What did the Linux dev say about vim vs emacs?",
+      "punchline": "It’s not a debate, it’s a holy war with extra keybindings!",
+      "character": "linux"
+    },
+    {
+      "id": 139,
+      "category": "microsoft",
+      "setup": "Why did the Windows dev give up on vim?",
+      "punchline": "They thought 'Esc' was just another Blue Screen shortcut!",
+      "character": "windows"
+    },
+    {
+      "id": 140,
+      "category": "linux",
+      "setup": "How do Linux users show off their vim skills?",
+      "punchline": "They type ':q!' faster than you can say 'nano'!",
+      "character": "linux"
+    },
+    {
+      "id": 141,
+      "category": "microsoft",
+      "setup": "Why did Windows install vim as a prank?",
+      "punchline": "To remind Linux users what real frustration feels like!",
+      "character": "windows"
+    },
+    {
+      "id": 142,
+      "category": "linux",
+      "setup": "What’s a Linux user’s favorite love song in vim?",
+      "punchline": "I just can’t ‘quit’ you!",
+      "character": "linux"
+    },
+    {
+      "id": 143,
+      "category": "microsoft",
+      "setup": "Why did the Windows user call vim outdated?",
+      "punchline": "They said it needed a 'Start Menu' for navigation!",
+      "character": "windows"
+    },
+    {
+      "id": 144,
+      "category": "linux",
+      "setup": "Why are Linux vim users so calm under pressure?",
+      "punchline": "Because they’ve mastered the art of ‘Esc’aping problems!",
+      "character": "linux"
+    },
+    {
+      "id": 145,
+      "category": "microsoft",
+      "setup": "What did the Windows dev say after trying vim for a day?",
+      "punchline": "I miss Clippy telling me how to save a file!",
+      "character": "windows"
+    },
+    {
+      "id": 146,
+      "category": "linux",
+      "setup": "Why do Linux devs love compiling from source?",
+      "punchline": "Because they like to build their own problems!",
+      "character": "windows"
+    },
+    {
+      "id": 147,
+      "category": "microsoft",
+      "setup": "Why doesn’t Windows ever compile from source?",
+      "punchline": "It’s too busy downloading pre-built excuses!",
+      "character": "linux"
+    },
+    {
+      "id": 148,
+      "category": "linux",
+      "setup": "What did the Linux user say after compiling from source for 3 hours?",
+      "punchline": "‘make’ me a sandwich, I’ve earned it!",
+      "character": "linux"
+    },
+    {
+      "id": 149,
+      "category": "microsoft",
+      "setup": "How does Windows feel about compiling from source?",
+      "punchline": "It’d rather click ‘Next’ than deal with a terminal mess!",
+      "character": "windows"
+    },
+    {
+      "id": 150,
+      "category": "linux",
+      "setup": "Why did the Linux dev break up with their partner?",
+      "punchline": "They said, ‘I can’t commit until this compile finishes!’",
+      "character": "linux"
     }
   ]
 }
