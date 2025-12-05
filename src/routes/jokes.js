@@ -3,6 +3,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import jokeGenerator from '../services/joke-generator.js';
+import jokeGifGenerator from '../services/joke-gif-generator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -66,6 +67,59 @@ router.post('/generate/:slug', async (req, res) => {
 
     res.json({
       message: `Generated ${result.size} joke NFTs`,
+      ...result,
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Preview random joke GIF
+router.get('/preview-gif/:slug', async (req, res) => {
+  try {
+    const collectionPath = path.join(collectionsDir, req.params.slug);
+    await jokeGifGenerator.loadJokes(collectionPath);
+    const result = await jokeGifGenerator.generateGif();
+
+    res.json({
+      jokeId: result.jokeId,
+      setup: result.setup,
+      punchline: result.punchline,
+      traits: result.traits,
+      gif: `data:image/gif;base64,${Buffer.from(result.gif).toString('base64')}`,
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Generate joke GIF collection
+router.post('/generate-gifs/:slug', async (req, res) => {
+  try {
+    const collectionPath = path.join(collectionsDir, req.params.slug);
+    const configPath = path.join(collectionPath, 'config.json');
+    const config = JSON.parse(await fs.readFile(configPath, 'utf-8'));
+
+    const size = req.body.size || config.size || 50;
+
+    config.status = 'generating-gifs';
+    await fs.writeFile(configPath, JSON.stringify(config, null, 2));
+
+    const result = await jokeGifGenerator.generateCollection({
+      collectionPath,
+      size,
+      royaltyBps: config.royaltyBps,
+      royaltyAddress: config.royaltyAddress,
+    });
+
+    config.status = 'generated';
+    config.generatedSize = result.size;
+    config.generatedAt = new Date().toISOString();
+    config.format = 'gif';
+    await fs.writeFile(configPath, JSON.stringify(config, null, 2));
+
+    res.json({
+      message: `Generated ${result.size} joke GIFs`,
       ...result,
     });
   } catch (error) {
