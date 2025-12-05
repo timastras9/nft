@@ -1,10 +1,15 @@
-import fetch from 'node-fetch';
+import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.join(__dirname, '../../.env') });
 
 class GrokService {
   constructor() {
-    this.apiKey = process.env.XAI_API_KEY;
     this.baseUrl = 'https://api.x.ai/v1';
-    this.model = 'grok-beta';
+    this.model = 'grok-3';
 
     this.systemPrompt = `You are a comedy writer specializing in tech humor for an NFT collection called "OS Wars: Dev Jokes."
 
@@ -47,10 +52,16 @@ FORMAT: Return jokes as valid JSON array with objects containing:
 - "character": "windows" or "linux" (the character delivering the joke)`;
   }
 
-  async generateJokes(count = 10, theme = null) {
-    if (!this.apiKey) {
+  getApiKey() {
+    const key = process.env.XAI_API_KEY;
+    if (!key) {
       throw new Error('XAI_API_KEY not configured in .env');
     }
+    return key;
+  }
+
+  async generateJokes(count = 10, theme = null) {
+    const apiKey = this.getApiKey();
 
     const themePrompt = theme
       ? `\n\nFocus on jokes about: ${theme}`
@@ -73,7 +84,7 @@ Return ONLY a valid JSON array, no markdown, no explanation. Example format:
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${this.apiKey}`,
+          'Authorization': `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
           model: this.model,
@@ -131,9 +142,7 @@ Return ONLY a valid JSON array, no markdown, no explanation. Example format:
   }
 
   async improviseJoke(existingJoke) {
-    if (!this.apiKey) {
-      throw new Error('XAI_API_KEY not configured');
-    }
+    const apiKey = this.getApiKey();
 
     const prompt = `Here's an existing tech joke:
 Setup: "${existingJoke.setup}"
@@ -146,7 +155,7 @@ Create 3 variations of this joke with different punchlines or slightly different
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${this.apiKey}`,
+          'Authorization': `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
           model: this.model,

@@ -349,6 +349,181 @@
       "setup": "Why is rm -rf like divorce?",
       "punchline": "It's fast, permanent, and you'll regret it.",
       "character": "linux"
+    },
+    {
+      "id": 51,
+      "category": "microsoft",
+      "setup": "Why did Windows go to therapy?",
+      "punchline": "Too many unresolved updates!",
+      "character": "linux"
+    },
+    {
+      "id": 52,
+      "category": "linux",
+      "setup": "Why did the Linux user stay up all night?",
+      "punchline": "They were compiling their life together!",
+      "character": "windows"
+    },
+    {
+      "id": 53,
+      "category": "microsoft",
+      "setup": "What’s Windows’ favorite movie?",
+      "punchline": "Reboot: The NeverEnding Story!",
+      "character": "linux"
+    },
+    {
+      "id": 54,
+      "category": "linux",
+      "setup": "Why do Linux users love dark mode?",
+      "punchline": "It matches their terminal soul!",
+      "character": "windows"
+    },
+    {
+      "id": 55,
+      "category": "microsoft",
+      "setup": "Why did Windows fail at hide-and-seek?",
+      "punchline": "It kept popping up with notifications!",
+      "character": "linux"
+    },
+    {
+      "id": 56,
+      "category": "linux",
+      "setup": "What did the Linux user say at the party?",
+      "punchline": "I use Arch, btw. Want to hear my origin story?",
+      "character": "windows"
+    },
+    {
+      "id": 57,
+      "category": "microsoft",
+      "setup": "Why does Windows always lose arguments?",
+      "punchline": "It crashes under pressure with a BSOD!",
+      "character": "linux"
+    },
+    {
+      "id": 58,
+      "category": "linux",
+      "setup": "Why did the Linux user bring a ladder to work?",
+      "punchline": "To escalate their privileges with sudo!",
+      "character": "windows"
+    },
+    {
+      "id": 59,
+      "category": "microsoft",
+      "setup": "What’s Windows’ least favorite song?",
+      "punchline": "‘Don’t Stop Updating’!",
+      "character": "linux"
+    },
+    {
+      "id": 60,
+      "category": "linux",
+      "setup": "Why are Linux users so good at relationships?",
+      "punchline": "They know how to manage dependencies!",
+      "character": "windows"
+    },
+    {
+      "id": 61,
+      "category": "microsoft",
+      "setup": "Why did Windows get a job as a magician?",
+      "punchline": "It’s great at making drivers disappear!",
+      "character": "linux"
+    },
+    {
+      "id": 62,
+      "category": "linux",
+      "setup": "Why did the Linux user join a band?",
+      "punchline": "They love piping their output!",
+      "character": "windows"
+    },
+    {
+      "id": 63,
+      "category": "microsoft",
+      "setup": "What’s Windows’ favorite workout?",
+      "punchline": "Reboot camp!",
+      "character": "linux"
+    },
+    {
+      "id": 64,
+      "category": "linux",
+      "setup": "Why do Linux users never get locked out?",
+      "punchline": "They always have the root key!",
+      "character": "windows"
+    },
+    {
+      "id": 65,
+      "category": "microsoft",
+      "setup": "Why did Windows call Clippy for help?",
+      "punchline": "It couldn’t find its own start menu!",
+      "character": "linux"
+    },
+    {
+      "id": 66,
+      "category": "linux",
+      "setup": "Why did the Linux user become a minimalist?",
+      "punchline": "They switched to a lightweight distro!",
+      "character": "windows"
+    },
+    {
+      "id": 67,
+      "category": "microsoft",
+      "setup": "Why is Windows bad at multitasking?",
+      "punchline": "It keeps freezing under the load!",
+      "character": "linux"
+    },
+    {
+      "id": 68,
+      "category": "linux",
+      "setup": "Why do Linux users love puzzles?",
+      "punchline": "They’re used to solving dependency hell!",
+      "character": "windows"
+    },
+    {
+      "id": 69,
+      "category": "microsoft",
+      "setup": "What did Windows say to WSL?",
+      "punchline": "Fine, you can live here, but don’t touch my registry!",
+      "character": "linux"
+    },
+    {
+      "id": 70,
+      "category": "linux",
+      "setup": "Why did the Linux user open a bakery?",
+      "punchline": "They’re experts at rolling their own kernels!",
+      "character": "windows"
+    },
+    {
+      "id": 71,
+      "category": "microsoft",
+      "setup": "Why does Windows hate spring cleaning?",
+      "punchline": "It’s afraid of clearing the registry!",
+      "character": "linux"
+    },
+    {
+      "id": 72,
+      "category": "linux",
+      "setup": "Why are Linux users so calm under pressure?",
+      "punchline": "They just run ‘man’ to solve any crisis!",
+      "character": "windows"
+    },
+    {
+      "id": 73,
+      "category": "microsoft",
+      "setup": "Why did Windows start a journal?",
+      "punchline": "To log all its errors!",
+      "character": "linux"
+    },
+    {
+      "id": 74,
+      "category": "linux",
+      "setup": "Why do Linux users make great detectives?",
+      "punchline": "They’re always grepping for clues!",
+      "character": "windows"
+    },
+    {
+      "id": 75,
+      "category": "microsoft",
+      "setup": "Why did Windows join a support group?",
+      "punchline": "It needed help with its constant reboots!",
+      "character": "linux"
     }
   ]
 }
