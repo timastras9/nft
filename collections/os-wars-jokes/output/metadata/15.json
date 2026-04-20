@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #15",
+  "description": "Why doesn't Windows work out?\n\nIt can't even handle a few open windows.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/15.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/15.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "21"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why doesn't Windows work out?",
+    "punchline": "It can't even handle a few open windows.",
+    "jokeId": 21
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #4",
+  "description": "Why did the Linux user get locked out of their own system?\n\nThey forgot to say 'sudo please' to their own permissions!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/4.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/4.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "106"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did the Linux user get locked out of their own system?",
+    "punchline": "They forgot to say 'sudo please' to their own permissions!",
+    "jokeId": 106
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

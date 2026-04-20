@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #98",
+  "description": "What did the Linux terminal say after a long day?\n\n‘I need to pipe myself to /dev/null and just disappear.’",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/98.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/98.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "93"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What did the Linux terminal say after a long day?",
+    "punchline": "‘I need to pipe myself to /dev/null and just disappear.’",
+    "jokeId": 93
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

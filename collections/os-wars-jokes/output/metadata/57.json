@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #57",
+  "description": "What did the Linux user say at the party?\n\nI use Arch, btw. Want to hear my origin story?",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/57.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/57.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "56"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What did the Linux user say at the party?",
+    "punchline": "I use Arch, btw. Want to hear my origin story?",
+    "jokeId": 56
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

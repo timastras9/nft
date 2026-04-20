@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #59",
+  "description": "Why are Arch Linux users so good at problem-solving?\n\nThey've already troubleshooted their entire OS from scratch!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/59.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/59.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "132"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why are Arch Linux users so good at problem-solving?",
+    "punchline": "They've already troubleshooted their entire OS from scratch!",
+    "jokeId": 132
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

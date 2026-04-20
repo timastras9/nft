@@ -6,30 +6,38 @@ class IPFSService {
   constructor() {
     this.client = null;
     this.gateway = process.env.IPFS_GATEWAY || 'https://ipfs.io/ipfs';
+    this.connected = false;
   }
 
   async connect() {
-    if (this.client) return this.client;
+    if (this.client && this.connected) return this.client;
 
     const host = process.env.IPFS_HOST || 'localhost';
     const port = process.env.IPFS_PORT || 5001;
     const protocol = process.env.IPFS_PROTOCOL || 'http';
 
+    // Build the URL - handle both direct and proxied API access
+    const url = protocol === 'https'
+      ? `https://${host}/api/v0`
+      : `${protocol}://${host}:${port}`;
+
     try {
-      this.client = create({
-        host,
-        port,
-        protocol,
-      });
+      this.client = create({ url });
 
       // Test connection
       const version = await this.client.version();
-      console.log(`Connected to IPFS node v${version.version}`);
+      console.log(`Connected to IPFS node v${version.version} at ${host}`);
+      this.connected = true;
       return this.client;
     } catch (error) {
       console.error('Failed to connect to IPFS:', error.message);
+      this.connected = false;
       throw error;
     }
+  }
+
+  isConnected() {
+    return this.connected;
   }
 
   async uploadFile(filePath) {
@@ -116,10 +124,15 @@ class IPFSService {
     };
   }
 
-  async uploadCollection(imagesDir, metadataDir) {
+  async uploadCollection(imagesDir, metadataDir, imageExtension = 'png') {
     console.log('Uploading images to IPFS...');
     const imagesResult = await this.uploadDirectory(imagesDir);
     console.log(`Images uploaded: ${imagesResult.cid}`);
+
+    // Determine file extension from first image if not specified
+    const imageFiles = await fs.readdir(imagesDir);
+    const firstImage = imageFiles.find(f => f.match(/\.(png|gif|jpg|jpeg|webp)$/i));
+    const ext = firstImage ? path.extname(firstImage) : `.${imageExtension}`;
 
     // Update metadata with IPFS image URLs
     const metadataFiles = await fs.readdir(metadataDir);
@@ -130,7 +143,13 @@ class IPFSService {
 
         // Update image URL to point to IPFS
         const tokenId = path.basename(file, '.json');
-        metadata.image = `ipfs://${imagesResult.cid}/${tokenId}.png`;
+        const imageUrl = `ipfs://${imagesResult.cid}/${tokenId}${ext}`;
+
+        metadata.image = imageUrl;
+        // For animated GIFs, also set animation_url
+        if (ext === '.gif') {
+          metadata.animation_url = imageUrl;
+        }
 
         await fs.writeFile(metadataPath, JSON.stringify(metadata, null, 2));
       }
@@ -144,6 +163,7 @@ class IPFSService {
       images: imagesResult,
       metadata: metadataResult,
       baseURI: `ipfs://${metadataResult.cid}/`,
+      gatewayBaseURI: `${this.gateway}/${metadataResult.cid}/`,
     };
   }
 

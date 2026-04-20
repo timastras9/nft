@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #69",
+  "description": "What did Windows say when asked about its hobbies?\n\nI love updating myself—sometimes 3 times a day!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/69.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/69.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "81"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What did Windows say when asked about its hobbies?",
+    "punchline": "I love updating myself—sometimes 3 times a day!",
+    "jokeId": 81
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

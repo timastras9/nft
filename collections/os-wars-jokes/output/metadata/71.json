@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #71",
+  "description": "How does Windows feel when Linux users brag about sudo?\n\nLike it’s stuck in a UAC popup loop with no ‘Yes’ option!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/71.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/71.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "113"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "How does Windows feel when Linux users brag about sudo?",
+    "punchline": "Like it’s stuck in a UAC popup loop with no ‘Yes’ option!",
+    "jokeId": 113
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

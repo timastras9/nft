@@ -56,6 +56,33 @@ async function loadCollection() {
 
 async function loadLayers(slug) {
   try {
+    // First check if it's a joke collection
+    const jokesRes = await fetch(`/api/jokes/list/${slug}`);
+    if (jokesRes.ok) {
+      const jokesData = await jokesRes.json();
+      if (jokesData.jokes && jokesData.jokes.length > 0) {
+        const layersList = document.getElementById('layersList');
+        const linuxCount = jokesData.jokes.filter(j => j.category === 'linux').length;
+        const windowsCount = jokesData.jokes.filter(j => j.category === 'microsoft').length;
+        layersList.innerHTML = `
+          <div class="layer-item">
+            <div class="layer-name">Joke Collection</div>
+            <div class="layer-traits">${jokesData.jokes.length} jokes</div>
+          </div>
+          <div class="layer-item">
+            <div class="layer-name">Linux Jokes</div>
+            <div class="layer-traits">${linuxCount} jokes (green theme)</div>
+          </div>
+          <div class="layer-item">
+            <div class="layer-name">Windows Jokes</div>
+            <div class="layer-traits">${windowsCount} jokes (blue theme)</div>
+          </div>
+        `;
+        return;
+      }
+    }
+
+    // Fall back to layer-based generation
     const res = await fetch(`/api/generator/layers/${slug}`);
     const data = await res.json();
 
@@ -82,11 +109,31 @@ async function previewRandom() {
   if (!slug) return;
 
   const previewArea = document.getElementById('previewArea');
-  previewArea.innerHTML = '<p>Generating...</p>';
+  previewArea.innerHTML = '<p>Generating preview... (this may take a few seconds)</p>';
 
   try {
-    const res = await fetch(`/api/generator/preview/${slug}`);
-    const data = await res.json();
+    // Try joke GIF preview first (for joke collections)
+    let res = await fetch(`/api/jokes/preview-gif/${slug}`);
+    let data = await res.json();
+
+    if (!data.error && data.gif) {
+      // It's a joke collection - show animated GIF
+      previewArea.innerHTML = `<img src="${data.gif}" alt="Preview" style="max-width: 100%; border-radius: 8px;">`;
+
+      const traitsEl = document.getElementById('previewTraits');
+      traitsEl.innerHTML = `
+        <div style="margin-top: 1rem; padding: 1rem; background: var(--card-bg); border-radius: 8px;">
+          <p><strong>Setup:</strong> ${data.setup}</p>
+          <p><strong>Punchline:</strong> ${data.punchline}</p>
+        </div>
+        ${data.traits.map(t => `<span class="trait-tag">${t.trait_type}: ${t.value}</span>`).join('')}
+      `;
+      return;
+    }
+
+    // Fall back to layer-based generator
+    res = await fetch(`/api/generator/preview/${slug}`);
+    data = await res.json();
 
     if (data.error) {
       previewArea.innerHTML = `<p style="color: var(--error)">${data.error}</p>`;
@@ -114,15 +161,33 @@ async function generateCollection() {
 
   const progressSection = document.getElementById('generateProgress');
   progressSection.style.display = 'block';
+  document.getElementById('progressText').textContent = 'Starting generation...';
 
   try {
-    const res = await fetch(`/api/generator/generate/${slug}`, {
+    // First try joke GIF generator (for joke collections)
+    let res = await fetch(`/api/jokes/generate-gifs/${slug}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ size }),
     });
 
-    const data = await res.json();
+    let data = await res.json();
+
+    // If joke endpoint works, use it
+    if (!data.error && data.size) {
+      alert(`Generated ${data.size} joke GIFs!\n\nImages: ${data.imagesDir}\nMetadata: ${data.metadataDir}`);
+      loadCollection();
+      return;
+    }
+
+    // Fall back to layer-based generator
+    res = await fetch(`/api/generator/generate/${slug}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ size }),
+    });
+
+    data = await res.json();
 
     if (data.error) {
       alert('Error: ' + data.error);
@@ -131,7 +196,7 @@ async function generateCollection() {
       loadCollection();
     }
   } catch (error) {
-    alert('Generation failed');
+    alert('Generation failed: ' + error.message);
   } finally {
     progressSection.style.display = 'none';
   }

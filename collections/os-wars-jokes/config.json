@@ -6,7 +6,15 @@
   "royaltyAddress": "",
   "externalUrl": "",
   "createdAt": "2025-01-01T00:00:00.000Z",
-  "status": "generated",
+  "status": "deployed",
+  "contract": {
+    "address": "0x655C16205835b16bb764A2701d899F7BF951876E",
+    "network": "mainnet",
+    "txHash": "0x7f949f9271e4316f5e01f87a295b1473ffe85ea9e600b43e805980a4242bba51",
+    "deployedAt": "2025-12-06T00:28:20.498Z",
+    "etherscanUrl": "https://etherscan.io/address/0x655C16205835b16bb764A2701d899F7BF951876E",
+    "openseaUrl": "https://opensea.io/collection/os-wars-dev-jokes"
+  },
   "theme": {
     "type": "joke-collection",
     "categories": [
@@ -16,7 +24,14 @@
       "tech-humor"
     ]
   },
-  "generatedSize": 10,
-  "generatedAt": "2025-12-05T21:27:29.294Z",
-  "format": "gif"
+  "generatedSize": 150,
+  "generatedAt": "2025-12-05T23:45:34.533Z",
+  "format": "gif",
+  "generationTime": 119.519,
+  "storage": {
+    "type": "r2",
+    "baseURI": "https://ipfs.nsicorp.org/os-wars-jokes/metadata/",
+    "imagesBaseURI": "https://ipfs.nsicorp.org/os-wars-jokes/images/",
+    "uploadedAt": "2025-12-05T23:52:31.550Z"
+  }
 }

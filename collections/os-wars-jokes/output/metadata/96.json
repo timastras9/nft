@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #96",
+  "description": "Why did the Linux user fail their job interview?\n\nThey answered every question with ‘RTFM’!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/96.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/96.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "94"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did the Linux user fail their job interview?",
+    "punchline": "They answered every question with ‘RTFM’!",
+    "jokeId": 94
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

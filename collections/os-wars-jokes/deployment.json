@@ -1,0 +1,15 @@
+{
+  "address": "0x655C16205835b16bb764A2701d899F7BF951876E",
+  "network": "mainnet",
+  "deployer": "0x2Efa9e1AFD37C108682524D3a99e4F00Fd6b82E2",
+  "txHash": "0x7f949f9271e4316f5e01f87a295b1473ffe85ea9e600b43e805980a4242bba51",
+  "deployedAt": "2025-12-06T00:28:20.498Z",
+  "config": {
+    "name": "OS Wars: Dev Jokes",
+    "symbol": "LNX",
+    "baseURI": "https://ipfs.nsicorp.org/os-wars-jokes/metadata/",
+    "maxSupply": 1000,
+    "royaltyBps": 500,
+    "mintPrice": "0.05"
+  }
+}

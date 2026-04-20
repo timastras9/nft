@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #140",
+  "description": "What’s Windows’ least favorite song?\n\n‘Don’t Stop Updating’!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/140.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/140.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "59"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What’s Windows’ least favorite song?",
+    "punchline": "‘Don’t Stop Updating’!",
+    "jokeId": 59
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

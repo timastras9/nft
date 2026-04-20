@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #14",
+  "description": "Why did the Windows dev give up on vim?\n\nThey thought 'Esc' was just another Blue Screen shortcut!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/14.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/14.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "139"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did the Windows dev give up on vim?",
+    "punchline": "They thought 'Esc' was just another Blue Screen shortcut!",
+    "jokeId": 139
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

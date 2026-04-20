@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #23",
+  "description": "Why do Linux users make great detectives?\n\nThey’re always grepping for clues!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/23.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/23.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "74"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why do Linux users make great detectives?",
+    "punchline": "They’re always grepping for clues!",
+    "jokeId": 74
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #105",
+  "description": "How do Linux admins make coffee?\n\nsudo make coffee",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/105.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/105.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "4"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "How do Linux admins make coffee?",
+    "punchline": "sudo make coffee",
+    "jokeId": 4
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #58",
+  "description": "Why did the developer refuse Windows?\n\nThey didn't want to pay for bugs.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/58.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/58.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "27"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did the developer refuse Windows?",
+    "punchline": "They didn't want to pay for bugs.",
+    "jokeId": 27
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

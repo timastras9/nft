@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #30",
+  "description": "Why did Windows start using WSL?\n\nIt wanted to borrow Linux’s package manager without committing!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/30.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/30.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "125"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did Windows start using WSL?",
+    "punchline": "It wanted to borrow Linux’s package manager without committing!",
+    "jokeId": 125
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #103",
+  "description": "What do Arch Linux users say when asked about their setup?\n\nI use Arch, btw... want a 3-hour tutorial on how I built it?",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/103.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/103.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "134"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What do Arch Linux users say when asked about their setup?",
+    "punchline": "I use Arch, btw... want a 3-hour tutorial on how I built it?",
+    "jokeId": 134
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

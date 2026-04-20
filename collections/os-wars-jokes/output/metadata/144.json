@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #144",
+  "description": "Why can't Windows find anything?\n\nSearch indexing is still 47% complete.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/144.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/144.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "47"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why can't Windows find anything?",
+    "punchline": "Search indexing is still 47% complete.",
+    "jokeId": 47
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

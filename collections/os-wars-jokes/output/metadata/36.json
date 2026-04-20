@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #36",
+  "description": "Why did the Linux user become a minimalist?\n\nThey switched to a lightweight distro!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/36.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/36.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "66"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did the Linux user become a minimalist?",
+    "punchline": "They switched to a lightweight distro!",
+    "jokeId": 66
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

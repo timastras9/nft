@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #92",
+  "description": "How many Linux users does it take to change a lightbulb?\n\nOne, but they'll compile their own bulb from source.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/92.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/92.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "14"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "How many Linux users does it take to change a lightbulb?",
+    "punchline": "One, but they'll compile their own bulb from source.",
+    "jokeId": 14
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

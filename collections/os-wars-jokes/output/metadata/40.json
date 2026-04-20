@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #40",
+  "description": "Why did Cortana break up with Siri?\n\nShe couldn't handle the constant crashes.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/40.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/40.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "29"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did Cortana break up with Siri?",
+    "punchline": "She couldn't handle the constant crashes.",
+    "jokeId": 29
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

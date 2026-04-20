@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #114",
+  "description": "Why did the PC go to the bar?\n\nTo get a better connection.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/114.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/114.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "37"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did the PC go to the bar?",
+    "punchline": "To get a better connection.",
+    "jokeId": 37
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

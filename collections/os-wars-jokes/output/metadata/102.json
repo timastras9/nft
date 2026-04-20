@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #102",
+  "description": "How do you know someone uses Arch Linux?\n\nDon't worry, they'll tell you within the first 30 seconds of booting up a conversation.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/102.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/102.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "129"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "How do you know someone uses Arch Linux?",
+    "punchline": "Don't worry, they'll tell you within the first 30 seconds of booting up a conversation.",
+    "jokeId": 129
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

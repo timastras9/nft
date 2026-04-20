@@ -1,19 +1,13 @@
 node_modules/
+__pycache__/
+*.pyc
 .env
-*.log
-
-# Build artifacts
-artifacts/
-cache/
-typechain-types/
-
-# Output files (can be regenerated)
-collections/*/output/
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
+*.db
+*.pack
+target/
+*.pt
+*.pth
+*.h5
+*.gob
+venv/
+.venv/

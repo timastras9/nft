@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #113",
+  "description": "Why does Windows make a terrible dinner guest?\n\nIt always interrupts with, 'Installing updates, please don’t turn off!'",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/113.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/113.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "78"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why does Windows make a terrible dinner guest?",
+    "punchline": "It always interrupts with, 'Installing updates, please don’t turn off!'",
+    "jokeId": 78
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

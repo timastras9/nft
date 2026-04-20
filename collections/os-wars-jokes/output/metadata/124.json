@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #124",
+  "description": "What's Windows' favorite food?\n\nSpam.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/124.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/124.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "23"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What's Windows' favorite food?",
+    "punchline": "Spam.",
+    "jokeId": 23
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

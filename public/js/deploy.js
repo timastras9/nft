@@ -95,23 +95,36 @@ async function uploadToIPFS() {
   const slug = document.getElementById('collectionSelect').value;
   if (!slug) return;
 
-  if (!confirm('Upload collection to IPFS? This may take a while for large collections.')) return;
+  if (!confirm('Upload collection to Cloudflare R2? This may take a while for large collections.')) return;
+
+  // Show uploading status
+  const ipfsSection = document.getElementById('ipfsSection');
+  const originalHTML = ipfsSection.innerHTML;
+  ipfsSection.innerHTML = `
+    <h3>R2 Upload</h3>
+    <p style="color: var(--primary);">Uploading to ipfs.nsicorp.org...</p>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: 50%; animation: pulse 1s infinite;"></div>
+    </div>
+  `;
 
   try {
-    const res = await fetch(`/api/ipfs/upload/${slug}`, {
+    const res = await fetch(`/api/r2/upload/${slug}`, {
       method: 'POST',
     });
 
     const data = await res.json();
 
     if (data.error) {
+      ipfsSection.innerHTML = originalHTML;
       alert('Error: ' + data.error);
     } else {
-      alert(`Uploaded to IPFS!\n\nImages CID: ${data.images.cid}\nMetadata CID: ${data.metadata.cid}\nBase URI: ${data.baseURI}`);
+      alert(`Uploaded to Cloudflare R2!\n\nBase URI: ${data.baseURI}\nImages: ${data.imagesBaseURI}\n\nFiles uploaded: ${data.imagesUploaded} images, ${data.metadataUploaded} metadata`);
       loadDeployStatus();
     }
   } catch (error) {
-    alert('Upload failed. Make sure your IPFS node is running.');
+    ipfsSection.innerHTML = originalHTML;
+    alert('Upload failed: ' + error.message);
   }
 }
 

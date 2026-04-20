@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #1",
+  "description": "Why did the Windows user become a detective?\n\nThey got really good at solving Blue Screen of Death mysteries!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/1.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/1.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "104"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did the Windows user become a detective?",
+    "punchline": "They got really good at solving Blue Screen of Death mysteries!",
+    "jokeId": 104
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

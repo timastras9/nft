@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #33",
+  "description": "Why is Windows bad at multitasking?\n\nIt keeps freezing under the load!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/33.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/33.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "67"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why is Windows bad at multitasking?",
+    "punchline": "It keeps freezing under the load!",
+    "jokeId": 67
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

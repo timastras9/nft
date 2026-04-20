@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #66",
+  "description": "Why did the Linux user open a bakery?\n\nThey’re experts at rolling their own kernels!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/66.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/66.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "70"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did the Linux user open a bakery?",
+    "punchline": "They’re experts at rolling their own kernels!",
+    "jokeId": 70
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

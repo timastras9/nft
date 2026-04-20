@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #51",
+  "description": "Why do Linux users make great partners?\n\nThey believe in open relationships.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/51.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/51.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "16"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why do Linux users make great partners?",
+    "punchline": "They believe in open relationships.",
+    "jokeId": 16
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #87",
+  "description": "What did Windows say after crashing?\n\nWe're collecting some error info... forever.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/87.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/87.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "43"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What did Windows say after crashing?",
+    "punchline": "We're collecting some error info... forever.",
+    "jokeId": 43
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OS Wars: Dev Jokes - Mint NFT</title>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.9.0/dist/ethers.umd.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-primary: #0f0f0f;
+      --bg-secondary: #1a1a1a;
+      --bg-tertiary: #252525;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0a0;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --border: #333;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background: var(--bg-secondary);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      font-size: 1.25rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+    }
+
+    .connect-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: background 0.2s;
+    }
+
+    .connect-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .connect-btn.connected {
+      background: var(--success);
+    }
+
+    .main-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .mint-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 500px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .preview-section {
+      background: var(--bg-tertiary);
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      max-width: 300px;
+    }
+
+    .preview-grid img {
+      width: 100%;
+      border-radius: 8px;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    .mint-section {
+      padding: 2rem;
+    }
+
+    .collection-title {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .collection-desc {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+      background: var(--bg-tertiary);
+      border-radius: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .quantity-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .quantity-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .qty-btn {
+      width: 40px;
+      height: 40px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .qty-display {
+      font-size: 1.5rem;
+      font-weight: bold;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .price-display {
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .price-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .price-value {
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .mint-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mint-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .mint-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .mint-btn.minting {
+      background: var(--warning);
+    }
+
+    .mint-btn.success {
+      background: var(--success);
+    }
+
+    .status-message {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      text-align: center;
+      display: none;
+    }
+
+    .status-message.show {
+      display: block;
+    }
+
+    .status-message.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
+
+    .status-message.success {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid var(--success);
+      color: var(--success);
+    }
+
+    .status-message.info {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 1rem 2rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .links-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      OS Wars: Dev Jokes
+    </div>
+    <div class="nav-links">
+      <a href="https://etherscan.io/address/0x655C16205835b16bb764A2701d899F7BF951876E" target="_blank">Contract</a>
+      <a href="https://opensea.io/collection/os-wars-dev-jokes" target="_blank">OpenSea</a>
+      <button class="connect-btn" id="connectBtn">Connect Wallet</button>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <div class="mint-card">
+      <div class="preview-section">
+        <div class="preview-grid">
+          <img src="https://ipfs.nsicorp.org/os-wars-jokes/images/1.gif" alt="NFT Preview 1">
+          <img src="https://ipfs.nsicorp.org/os-wars-jokes/images/2.gif" alt="NFT Preview 2">
+          <img src="https://ipfs.nsicorp.org/os-wars-jokes/images/3.gif" alt="NFT Preview 3">
+          <img src="https://ipfs.nsicorp.org/os-wars-jokes/images/4.gif" alt="NFT Preview 4">
+          <img src="https://ipfs.nsicorp.org/os-wars-jokes/images/5.gif" alt="NFT Preview 5">
+          <img src="https://ipfs.nsicorp.org/os-wars-jokes/images/6.gif" alt="NFT Preview 6">
+        </div>
+      </div>
+
+      <div class="mint-section">
+        <h1 class="collection-title">OS Wars: Dev Jokes</h1>
+        <p class="collection-desc">
+          A collection of hilarious Microsoft vs Linux jokes, curated for developers who've lived through the OS wars. Each NFT features unique programmer humor.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-value" id="totalMinted">--</div>
+            <div class="stat-label">Minted</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="maxSupply">1000</div>
+            <div class="stat-label">Total Supply</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="mintPrice">0.05 ETH</div>
+            <div class="stat-label">Price</div>
+          </div>
+        </div>
+
+        <div class="quantity-section">
+          <div class="quantity-label">Quantity</div>
+          <div class="quantity-controls">
+            <button class="qty-btn" id="qtyMinus">-</button>
+            <span class="qty-display" id="quantity">1</span>
+            <button class="qty-btn" id="qtyPlus">+</button>
+            <div class="price-display">
+              <div class="price-label">Total</div>
+              <div class="price-value" id="totalPrice">0.05 ETH</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="mint-btn" id="mintBtn" disabled>Connect Wallet to Mint</button>
+
+        <div class="status-message" id="statusMessage"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>OS Wars: Dev Jokes NFT Collection</div>
+    <div class="links-row">
+      <a href="https://etherscan.io/address/0x655C16205835b16bb764A2701d899F7BF951876E" target="_blank">Etherscan</a>
+      <a href="https://opensea.io/collection/os-wars-dev-jokes" target="_blank">OpenSea</a>
+    </div>
+  </footer>
+
+  <script>
+    // Contract configuration
+    const CONTRACT_ADDRESS = '0x655C16205835b16bb764A2701d899F7BF951876E';
+    const MINT_PRICE = 0.05; // ETH
+    const MAX_MINT_PER_TX = 10;
+
+    const CONTRACT_ABI = [
+      "function mintingEnabled() view returns (bool)",
+      "function mint(uint256 quantity) payable",
+      "function totalMinted() view returns (uint256)",
+      "function maxSupply() view returns (uint256)",
+      "function mintPrice() view returns (uint256)",
+      "function balanceOf(address owner) view returns (uint256)"
+    ];
+
+    let provider = null;
+    let signer = null;
+    let contract = null;
+    let quantity = 1;
+
+    // DOM elements
+    const connectBtn = document.getElementById('connectBtn');
+    const mintBtn = document.getElementById('mintBtn');
+    const qtyMinus = document.getElementById('qtyMinus');
+    const qtyPlus = document.getElementById('qtyPlus');
+    const quantityDisplay = document.getElementById('quantity');
+    const totalPriceDisplay = document.getElementById('totalPrice');
+    const totalMintedDisplay = document.getElementById('totalMinted');
+    const statusMessage = document.getElementById('statusMessage');
+
+    // Update total price
+    function updatePrice() {
+      const total = (quantity * MINT_PRICE).toFixed(2);
+      totalPriceDisplay.textContent = `${total} ETH`;
+    }
+
+    // Show status message
+    function showStatus(message, type = 'info') {
+      statusMessage.textContent = message;
+      statusMessage.className = `status-message show ${type}`;
+    }
+
+    // Hide status message
+    function hideStatus() {
+      statusMessage.className = 'status-message';
+    }
+
+    // Update contract stats
+    async function updateStats() {
+      try {
+        const readProvider = new ethers.JsonRpcProvider('https://ethereum.publicnode.com');
+        const readContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, readProvider);
+
+        const totalMinted = await readContract.totalMinted();
+        totalMintedDisplay.textContent = totalMinted.toString();
+      } catch (error) {
+        console.error('Error fetching stats:', error);
+      }
+    }
+
+    // Connect wallet
+    async function connectWallet() {
+      if (typeof window.ethereum === 'undefined') {
+        showStatus('Please install MetaMask to mint NFTs', 'error');
+        return;
+      }
+
+      try {
+        connectBtn.textContent = 'Connecting...';
+
+        provider = new ethers.BrowserProvider(window.ethereum);
+        await provider.send('eth_requestAccounts', []);
+        signer = await provider.getSigner();
+
+        const address = await signer.getAddress();
+        const shortAddress = `${address.slice(0, 6)}...${address.slice(-4)}`;
+
+        connectBtn.textContent = shortAddress;
+        connectBtn.classList.add('connected');
+
+        // Check network
+        const network = await provider.getNetwork();
+        if (network.chainId !== 1n) {
+          showStatus('Please switch to Ethereum Mainnet', 'error');
+          try {
+            await window.ethereum.request({
+              method: 'wallet_switchEthereumChain',
+              params: [{ chainId: '0x1' }],
+            });
+          } catch (switchError) {
+            console.error('Error switching network:', switchError);
+          }
+          return;
+        }
+
+        contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+
+        // Check if minting is enabled
+        const mintingEnabled = await contract.mintingEnabled();
+        if (!mintingEnabled) {
+          mintBtn.textContent = 'Minting Not Active';
+          mintBtn.disabled = true;
+          showStatus('Minting is currently paused', 'info');
+          return;
+        }
+
+        mintBtn.textContent = 'Mint Now';
+        mintBtn.disabled = false;
+        hideStatus();
+
+      } catch (error) {
+        console.error('Connection error:', error);
+        showStatus('Failed to connect wallet', 'error');
+        connectBtn.textContent = 'Connect Wallet';
+      }
+    }
+
+    // Mint NFTs
+    async function mint() {
+      if (!contract || !signer) {
+        showStatus('Please connect your wallet first', 'error');
+        return;
+      }
+
+      try {
+        mintBtn.disabled = true;
+        mintBtn.textContent = 'Minting...';
+        mintBtn.classList.add('minting');
+        showStatus('Please confirm the transaction in your wallet...', 'info');
+
+        const totalCost = ethers.parseEther((quantity * MINT_PRICE).toString());
+
+        const tx = await contract.mint(quantity, { value: totalCost });
+        showStatus('Transaction submitted. Waiting for confirmation...', 'info');
+
+        await tx.wait();
+
+        mintBtn.textContent = 'Minted!';
+        mintBtn.classList.remove('minting');
+        mintBtn.classList.add('success');
+        showStatus(`Successfully minted ${quantity} NFT(s)! View on OpenSea.`, 'success');
+
+        // Update stats
+        await updateStats();
+
+        // Reset button after delay
+        setTimeout(() => {
+          mintBtn.textContent = 'Mint Now';
+          mintBtn.classList.remove('success');
+          mintBtn.disabled = false;
+        }, 3000);
+
+      } catch (error) {
+        console.error('Mint error:', error);
+        mintBtn.textContent = 'Mint Now';
+        mintBtn.classList.remove('minting');
+        mintBtn.disabled = false;
+
+        if (error.code === 'ACTION_REJECTED') {
+          showStatus('Transaction cancelled', 'error');
+        } else if (error.message.includes('insufficient funds')) {
+          showStatus('Insufficient ETH balance', 'error');
+        } else {
+          showStatus('Minting failed. Please try again.', 'error');
+        }
+      }
+    }
+
+    // Event listeners
+    connectBtn.addEventListener('click', connectWallet);
+    mintBtn.addEventListener('click', mint);
+
+    qtyMinus.addEventListener('click', () => {
+      if (quantity > 1) {
+        quantity--;
+        quantityDisplay.textContent = quantity;
+        updatePrice();
+      }
+    });
+
+    qtyPlus.addEventListener('click', () => {
+      if (quantity < MAX_MINT_PER_TX) {
+        quantity++;
+        quantityDisplay.textContent = quantity;
+        updatePrice();
+      }
+    });
+
+    // Check for wallet connection on page load
+    window.addEventListener('load', async () => {
+      updateStats();
+
+      if (typeof window.ethereum !== 'undefined') {
+        const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+        if (accounts.length > 0) {
+          connectWallet();
+        }
+      }
+    });
+
+    // Handle account changes
+    if (typeof window.ethereum !== 'undefined') {
+      window.ethereum.on('accountsChanged', (accounts) => {
+        if (accounts.length === 0) {
+          connectBtn.textContent = 'Connect Wallet';
+          connectBtn.classList.remove('connected');
+          mintBtn.textContent = 'Connect Wallet to Mint';
+          mintBtn.disabled = true;
+          contract = null;
+          signer = null;
+        } else {
+          connectWallet();
+        }
+      });
+
+      window.ethereum.on('chainChanged', () => {
+        window.location.reload();
+      });
+    }
+  </script>
+</body>
+</html>

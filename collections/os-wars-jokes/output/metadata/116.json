@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #116",
+  "description": "Why is Windows like a magician?\n\nYour files disappear after every update.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/116.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/116.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "11"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why is Windows like a magician?",
+    "punchline": "Your files disappear after every update.",
+    "jokeId": 11
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

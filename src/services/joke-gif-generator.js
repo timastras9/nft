@@ -5,23 +5,23 @@ import path from 'path';
 
 class JokeGifGenerator {
   constructor() {
-    this.width = 1200;
-    this.height = 1200;
+    this.width = 800;
+    this.height = 800;
     this.jokes = [];
 
-    this.backgrounds = {
-      microsoft: ['#0078D4', '#00BCF2', '#FFB900', '#E81123'],
-      linux: ['#1793D1', '#FCC624', '#DD4814', '#333333'],
-      neutral: ['#2D2D2D', '#1E1E1E', '#252526', '#3C3C3C'],
+    // Web3/Cyberpunk color palettes
+    this.palettes = {
+      microsoft: {
+        bg: ['#0a0a1a', '#0d0d2b', '#1a0a2e'],
+        accent: ['#00d4ff', '#0099ff', '#00ffcc'],
+        glow: '#00d4ff',
+      },
+      linux: {
+        bg: ['#0a1a0a', '#0d1f0d', '#1a2e1a'],
+        accent: ['#00ff41', '#39ff14', '#00ff00'],
+        glow: '#00ff41',
+      },
     };
-
-    this.characters = {
-      windows: { symbol: 'W', label: 'Windows' },
-      linux: { symbol: 'L', label: 'Linux' },
-    };
-
-    this.borders = ['none', 'solid', 'gradient', 'binary'];
-    this.fonts = ['bold', 'italic', 'monospace'];
   }
 
   async loadJokes(collectionPath) {
@@ -51,107 +51,217 @@ class JokeGifGenerator {
         currentLine = testLine;
       }
     }
-
-    if (currentLine) {
-      lines.push(currentLine);
-    }
-
+    if (currentLine) lines.push(currentLine);
     return lines;
   }
 
-  drawFrame(ctx, joke, bgColor, character, border, fontStyle, showPunchline, punchlineOpacity = 1) {
-    // Clear and draw background
-    ctx.fillStyle = bgColor;
-    ctx.fillRect(0, 0, this.width, this.height);
+  drawGlowText(ctx, text, x, y, color, glowColor, blur = 20) {
+    // Glow layers
+    ctx.shadowColor = glowColor;
+    ctx.shadowBlur = blur;
+    ctx.fillStyle = glowColor;
+    ctx.fillText(text, x, y);
 
-    // Gradient overlay
-    const gradient = ctx.createLinearGradient(0, 0, 0, this.height);
-    gradient.addColorStop(0, 'rgba(0,0,0,0)');
-    gradient.addColorStop(1, 'rgba(0,0,0,0.3)');
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, this.width, this.height);
+    ctx.shadowBlur = blur / 2;
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
 
-    // Border effect
-    if (border === 'solid') {
-      ctx.strokeStyle = 'rgba(255,255,255,0.5)';
-      ctx.lineWidth = 20;
-      ctx.strokeRect(30, 30, this.width - 60, this.height - 60);
-    } else if (border === 'binary') {
-      ctx.fillStyle = 'rgba(0,255,0,0.1)';
-      ctx.font = '14px monospace';
-      for (let y = 0; y < this.height; y += 20) {
-        let binaryLine = '';
-        for (let x = 0; x < 100; x++) {
-          binaryLine += Math.random() > 0.5 ? '1' : '0';
+    // Reset shadow
+    ctx.shadowBlur = 0;
+  }
+
+  drawScanlines(ctx, opacity = 0.1) {
+    ctx.fillStyle = `rgba(0, 0, 0, ${opacity})`;
+    for (let y = 0; y < this.height; y += 4) {
+      ctx.fillRect(0, y, this.width, 2);
+    }
+  }
+
+  drawGridBackground(ctx, color, offset = 0) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+
+    // Vertical lines
+    for (let x = offset % 40; x < this.width; x += 40) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, this.height);
+      ctx.stroke();
+    }
+
+    // Horizontal lines
+    for (let y = offset % 40; y < this.height; y += 40) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(this.width, y);
+      ctx.stroke();
+    }
+  }
+
+  drawGlitchEffect(ctx, intensity = 5) {
+    const imageData = ctx.getImageData(0, 0, this.width, this.height);
+    const data = imageData.data;
+
+    // Random horizontal shifts
+    for (let i = 0; i < 3; i++) {
+      const y = Math.floor(Math.random() * this.height);
+      const h = Math.floor(Math.random() * 10) + 2;
+      const shift = Math.floor(Math.random() * intensity * 2) - intensity;
+
+      for (let row = y; row < Math.min(y + h, this.height); row++) {
+        for (let x = 0; x < this.width; x++) {
+          const srcX = Math.max(0, Math.min(this.width - 1, x + shift));
+          const srcIdx = (row * this.width + srcX) * 4;
+          const dstIdx = (row * this.width + x) * 4;
+
+          // RGB shift
+          data[dstIdx] = data[srcIdx + (Math.random() > 0.5 ? 0 : 4)];
+          data[dstIdx + 1] = data[srcIdx + 1];
+          data[dstIdx + 2] = data[srcIdx + (Math.random() > 0.5 ? 2 : -4)];
         }
-        ctx.fillText(binaryLine, 10, y);
       }
     }
 
-    // Character symbol (large, in background)
-    ctx.font = '300px sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.15)';
-    ctx.textAlign = 'center';
-    ctx.fillText(character.symbol, this.width / 2, 400);
+    ctx.putImageData(imageData, 0, 0);
+  }
 
-    // Category label
-    ctx.font = 'bold 32px sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.8)';
-    ctx.textAlign = 'left';
-    ctx.fillText(joke.category.toUpperCase() + ' JOKE', 60, 80);
+  drawFrame(ctx, joke, palette, frameNum, totalFrames, showPunchline, punchlineProgress = 0) {
+    const { bg, accent, glow } = palette;
 
-    // Setup text
-    ctx.fillStyle = '#FFFFFF';
-    ctx.textAlign = 'center';
+    // Animated gradient background
+    const bgGradient = ctx.createLinearGradient(0, 0, this.width, this.height);
+    const shift = (frameNum / totalFrames) * 0.3;
+    bgGradient.addColorStop(0, bg[0]);
+    bgGradient.addColorStop(0.5 + shift, bg[1]);
+    bgGradient.addColorStop(1, bg[2]);
+    ctx.fillStyle = bgGradient;
+    ctx.fillRect(0, 0, this.width, this.height);
 
-    const setupFont = fontStyle === 'monospace'
-      ? '42px monospace'
-      : fontStyle === 'italic'
-        ? 'italic 42px sans-serif'
-        : 'bold 42px sans-serif';
+    // Animated grid
+    const gridOffset = frameNum * 2;
+    this.drawGridBackground(ctx, `rgba(${joke.category === 'linux' ? '0, 255, 65' : '0, 212, 255'}, 0.1)`, gridOffset);
 
-    ctx.font = setupFont;
-    const setupLines = this.wrapText(ctx, joke.setup, this.width - 120);
+    // Corner decorations - cyber style
+    const cornerSize = 60;
+    ctx.strokeStyle = accent[0];
+    ctx.lineWidth = 3;
 
-    let y = 480;
-    for (const line of setupLines) {
-      ctx.fillText(line, this.width / 2, y);
-      y += 55;
-    }
-
-    // Punchline (with fade-in effect)
-    if (showPunchline) {
-      ctx.fillStyle = `rgba(255, 215, 0, ${punchlineOpacity})`;
-      ctx.font = 'bold 52px sans-serif';
-      const punchlineLines = this.wrapText(ctx, joke.punchline, this.width - 120);
-
-      y += 80;
-      for (const line of punchlineLines) {
-        ctx.fillText(line, this.width / 2, y);
-        y += 65;
-      }
-    } else {
-      // Show "..." while waiting
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
-      ctx.font = 'bold 60px sans-serif';
-      ctx.fillText('...', this.width / 2, y + 100);
-    }
-
-    // Joke ID badge
-    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    // Top left
     ctx.beginPath();
-    ctx.roundRect(this.width - 140, this.height - 80, 100, 50, 10);
-    ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 24px sans-serif';
+    ctx.moveTo(0, cornerSize);
+    ctx.lineTo(0, 0);
+    ctx.lineTo(cornerSize, 0);
+    ctx.stroke();
+
+    // Top right
+    ctx.beginPath();
+    ctx.moveTo(this.width - cornerSize, 0);
+    ctx.lineTo(this.width, 0);
+    ctx.lineTo(this.width, cornerSize);
+    ctx.stroke();
+
+    // Bottom left
+    ctx.beginPath();
+    ctx.moveTo(0, this.height - cornerSize);
+    ctx.lineTo(0, this.height);
+    ctx.lineTo(cornerSize, this.height);
+    ctx.stroke();
+
+    // Bottom right
+    ctx.beginPath();
+    ctx.moveTo(this.width - cornerSize, this.height);
+    ctx.lineTo(this.width, this.height);
+    ctx.lineTo(this.width, this.height - cornerSize);
+    ctx.stroke();
+
+    // Category badge with glow
+    const badgeText = joke.category === 'linux' ? '[ LINUX ]' : '[ WINDOWS ]';
+    ctx.font = 'bold 24px monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(`#${joke.id}`, this.width - 90, this.height - 48);
+    this.drawGlowText(ctx, badgeText, this.width / 2, 50, '#ffffff', glow, 15);
+
+    // Animated decorative line
+    const lineY = 80;
+    const lineWidth = 200 + Math.sin(frameNum * 0.3) * 50;
+    ctx.strokeStyle = glow;
+    ctx.lineWidth = 2;
+    ctx.shadowColor = glow;
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.moveTo(this.width / 2 - lineWidth / 2, lineY);
+    ctx.lineTo(this.width / 2 + lineWidth / 2, lineY);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Setup text with typewriter effect or full display
+    ctx.font = 'bold 32px monospace';
+    ctx.textAlign = 'center';
+    const setupLines = this.wrapText(ctx, joke.setup, this.width - 80);
+
+    let y = 200;
+    for (const line of setupLines) {
+      this.drawGlowText(ctx, line, this.width / 2, y, '#ffffff', glow, 10);
+      y += 45;
+    }
+
+    // Waiting dots or punchline
+    if (!showPunchline) {
+      // Animated waiting indicator
+      const dots = '.'.repeat((Math.floor(frameNum / 3) % 4));
+      ctx.font = 'bold 48px monospace';
+      this.drawGlowText(ctx, dots, this.width / 2, y + 80, accent[0], glow, 15);
+    } else {
+      // Punchline with dramatic reveal
+      y += 60;
+
+      // Punchline container box
+      const boxPadding = 20;
+      ctx.font = 'bold 36px monospace';
+      const punchlineLines = this.wrapText(ctx, joke.punchline, this.width - 100);
+      const boxHeight = punchlineLines.length * 50 + boxPadding * 2;
+
+      // Glowing box
+      ctx.fillStyle = `rgba(0, 0, 0, ${0.7 * punchlineProgress})`;
+      ctx.strokeStyle = accent[0];
+      ctx.lineWidth = 2;
+      ctx.shadowColor = glow;
+      ctx.shadowBlur = 20 * punchlineProgress;
+
+      const boxY = y - 20;
+      ctx.fillRect(40, boxY, this.width - 80, boxHeight);
+      ctx.strokeRect(40, boxY, this.width - 80, boxHeight);
+      ctx.shadowBlur = 0;
+
+      // Punchline text
+      y += 25;
+      for (const line of punchlineLines) {
+        const alpha = punchlineProgress;
+        ctx.fillStyle = `rgba(255, 215, 0, ${alpha})`;
+        ctx.shadowColor = '#ffd700';
+        ctx.shadowBlur = 20 * alpha;
+        ctx.fillText(line, this.width / 2, y);
+        ctx.shadowBlur = 0;
+        y += 50;
+      }
+    }
+
+    // Token ID badge
+    ctx.font = 'bold 18px monospace';
+    ctx.textAlign = 'right';
+    this.drawGlowText(ctx, `#${String(joke.id).padStart(4, '0')}`, this.width - 30, this.height - 30, '#ffffff', glow, 8);
 
     // Collection branding
-    ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    ctx.font = '20px sans-serif';
+    ctx.font = 'bold 16px monospace';
     ctx.textAlign = 'left';
-    ctx.fillText('OS WARS: DEV JOKES', 60, this.height - 50);
+    this.drawGlowText(ctx, 'OS WARS', 30, this.height - 30, accent[0], glow, 8);
+
+    // Scanlines overlay
+    this.drawScanlines(ctx, 0.05);
+
+    // Random glitch on some frames
+    if (Math.random() > 0.85) {
+      this.drawGlitchEffect(ctx, 10);
+    }
   }
 
   async generateGif(jokeIndex = null) {
@@ -159,52 +269,50 @@ class JokeGifGenerator {
       ? this.jokes[jokeIndex]
       : this.selectRandom(this.jokes);
 
-    const category = joke.category;
-    const bgColors = this.backgrounds[category] || this.backgrounds.neutral;
-    const bgColor = this.selectRandom(bgColors);
-    const character = this.characters[joke.character] || this.characters.linux;
-    const border = this.selectRandom(this.borders);
-    const fontStyle = this.selectRandom(this.fonts);
+    const palette = this.palettes[joke.category] || this.palettes.linux;
 
     const canvas = createCanvas(this.width, this.height);
     const ctx = canvas.getContext('2d');
 
-    // Create GIF encoder
+    // Create GIF encoder with proper settings for playback
     const encoder = new GIFEncoder(this.width, this.height, 'neuquant', true);
-    encoder.setDelay(100); // 100ms per frame default
+    encoder.setDelay(80);
     encoder.setQuality(10);
+    encoder.setRepeat(0); // 0 = loop forever
     encoder.start();
 
-    // Frame 1-10: Show setup with "..." (1 second)
-    for (let i = 0; i < 10; i++) {
-      this.drawFrame(ctx, joke, bgColor, character, border, fontStyle, false);
-      encoder.setDelay(100);
-      encoder.addFrame(ctx);
+    const setupFrames = 20;      // ~1.6 seconds showing setup
+    const revealFrames = 8;      // ~0.6 seconds fade in
+    const holdFrames = 25;       // ~2 seconds hold on punchline
+    const totalFrames = setupFrames + revealFrames + holdFrames;
+
+    // Setup phase - animated waiting
+    for (let i = 0; i < setupFrames; i++) {
+      this.drawFrame(ctx, joke, palette, i, totalFrames, false, 0);
+      encoder.addFrame(ctx.getImageData(0, 0, this.width, this.height).data);
     }
 
-    // Frame 11-15: Fade in punchline (0.5 seconds)
-    for (let i = 0; i < 5; i++) {
-      const opacity = (i + 1) / 5;
-      this.drawFrame(ctx, joke, bgColor, character, border, fontStyle, true, opacity);
-      encoder.setDelay(100);
-      encoder.addFrame(ctx);
+    // Reveal phase - punchline fades in
+    for (let i = 0; i < revealFrames; i++) {
+      const progress = (i + 1) / revealFrames;
+      this.drawFrame(ctx, joke, palette, setupFrames + i, totalFrames, true, progress);
+      encoder.addFrame(ctx.getImageData(0, 0, this.width, this.height).data);
     }
 
-    // Frame 16-45: Hold punchline (3 seconds - the pause!)
-    this.drawFrame(ctx, joke, bgColor, character, border, fontStyle, true, 1);
-    encoder.setDelay(3000);
-    encoder.addFrame(ctx);
+    // Hold phase - show complete punchline
+    for (let i = 0; i < holdFrames; i++) {
+      this.drawFrame(ctx, joke, palette, setupFrames + revealFrames + i, totalFrames, true, 1);
+      encoder.addFrame(ctx.getImageData(0, 0, this.width, this.height).data);
+    }
 
     encoder.finish();
 
     const traits = [
       { trait_type: 'Category', value: joke.category },
-      { trait_type: 'Character', value: character.label },
-      { trait_type: 'Background', value: bgColor },
-      { trait_type: 'Border', value: border },
-      { trait_type: 'Font Style', value: fontStyle },
+      { trait_type: 'Theme', value: joke.category === 'linux' ? 'Neon Green' : 'Cyber Blue' },
       { trait_type: 'Joke ID', value: joke.id.toString() },
       { trait_type: 'Format', value: 'Animated GIF' },
+      { trait_type: 'Style', value: 'Cyberpunk' },
     ];
 
     return {
@@ -259,7 +367,7 @@ class JokeGifGenerator {
         name: `OS Wars Joke #${tokenId}`,
         description: `${result.setup}\n\n${result.punchline}`,
         image: '',
-        animation_url: '', // For animated content on OpenSea
+        animation_url: '',
         attributes: result.traits,
         properties: {
           setup: result.setup,
@@ -281,7 +389,7 @@ class JokeGifGenerator {
         traits: result.traits,
       });
 
-      if ((i + 1) % 10 === 0 || i === size - 1) {
+      if ((i + 1) % 5 === 0 || i === size - 1) {
         console.log(`Generated ${i + 1}/${size} joke GIFs`);
       }
     }

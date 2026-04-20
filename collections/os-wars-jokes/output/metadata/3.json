@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #3",
+  "description": "Why was Windows jealous of Linux’s root access?\n\nBecause even with Admin mode, it still needs to ask for permission!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/3.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/3.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "111"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why was Windows jealous of Linux’s root access?",
+    "punchline": "Because even with Admin mode, it still needs to ask for permission!",
+    "jokeId": 111
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #16",
+  "description": "What’s the worst part of dating Windows?\n\nIt ghosts you for an hour during updates!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/16.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/16.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "83"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What’s the worst part of dating Windows?",
+    "punchline": "It ghosts you for an hour during updates!",
+    "jokeId": 83
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

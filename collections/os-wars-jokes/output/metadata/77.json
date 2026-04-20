@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #77",
+  "description": "What’s Windows’ least favorite color?\n\nBlue—thanks to too many Screens of Death!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/77.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/77.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "103"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What’s Windows’ least favorite color?",
+    "punchline": "Blue—thanks to too many Screens of Death!",
+    "jokeId": 103
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

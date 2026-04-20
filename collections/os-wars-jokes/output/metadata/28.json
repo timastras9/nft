@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #28",
+  "description": "What’s a Linux user’s favorite love song in vim?\n\nI just can’t ‘quit’ you!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/28.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/28.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "142"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What’s a Linux user’s favorite love song in vim?",
+    "punchline": "I just can’t ‘quit’ you!",
+    "jokeId": 142
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #120",
+  "description": "Why was the Linux terminal embarrassed at the party?\n\nIt accidentally echoed its password in plaintext!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/120.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/120.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "90"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why was the Linux terminal embarrassed at the party?",
+    "punchline": "It accidentally echoed its password in plaintext!",
+    "jokeId": 90
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

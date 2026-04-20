@@ -8,6 +8,7 @@ import dotenv from 'dotenv';
 import collectionRoutes from './routes/collection.js';
 import generatorRoutes from './routes/generator.js';
 import ipfsRoutes from './routes/ipfs.js';
+import r2Routes from './routes/r2.js';
 import deployRoutes from './routes/deploy.js';
 import jokesRoutes from './routes/jokes.js';
 import grokRoutes from './routes/grok.js';
@@ -34,6 +35,7 @@ app.set('views', path.join(__dirname, '../views'));
 app.use('/api/collection', collectionRoutes);
 app.use('/api/generator', generatorRoutes);
 app.use('/api/ipfs', ipfsRoutes);
+app.use('/api/r2', r2Routes);
 app.use('/api/deploy', deployRoutes);
 app.use('/api/jokes', jokesRoutes);
 app.use('/api/grok', grokRoutes);
@@ -61,6 +63,11 @@ app.get('/generate', (req, res) => {
 // Deploy page
 app.get('/deploy', (req, res) => {
   res.render('deploy');
+});
+
+// Unified collection manager (all-in-one)
+app.get('/collection', (req, res) => {
+  res.render('collection');
 });
 
 app.listen(PORT, () => {

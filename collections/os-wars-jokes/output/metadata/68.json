@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #68",
+  "description": "What's a Linux sysadmin's favorite horror movie?\n\nPermission Denied.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/68.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/68.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "20"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What's a Linux sysadmin's favorite horror movie?",
+    "punchline": "Permission Denied.",
+    "jokeId": 20
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

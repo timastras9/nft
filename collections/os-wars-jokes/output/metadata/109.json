@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #109",
+  "description": "What did the Linux terminal say on a first date?\n\n‘Let’s cat /dev/urandom and see where this goes!’",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/109.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/109.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "87"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What did the Linux terminal say on a first date?",
+    "punchline": "‘Let’s cat /dev/urandom and see where this goes!’",
+    "jokeId": 87
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

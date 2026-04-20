@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #55",
+  "description": "What did Windows say after a Blue Screen of Death?\n\nDon’t worry, I just needed a quick nap—rebooting now!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/55.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/55.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "105"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What did Windows say after a Blue Screen of Death?",
+    "punchline": "Don’t worry, I just needed a quick nap—rebooting now!",
+    "jokeId": 105
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

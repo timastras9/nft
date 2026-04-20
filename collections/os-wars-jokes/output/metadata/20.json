@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #20",
+  "description": "Why do Linux users never get locked out?\n\nThey always have the root key!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/20.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/20.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "64"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why do Linux users never get locked out?",
+    "punchline": "They always have the root key!",
+    "jokeId": 64
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

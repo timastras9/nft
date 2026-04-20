@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #125",
+  "description": "Why did the Linux user refuse to switch from vim to nano?\n\nBecause exiting vim is already hard enough!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/125.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/125.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "136"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did the Linux user refuse to switch from vim to nano?",
+    "punchline": "Because exiting vim is already hard enough!",
+    "jokeId": 136
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

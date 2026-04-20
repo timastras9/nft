@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #134",
+  "description": "Why do distro hoppers never settle down?\n\nThey’re afraid of commitment... to one package manager!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/134.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/134.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "135"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why do distro hoppers never settle down?",
+    "punchline": "They’re afraid of commitment... to one package manager!",
+    "jokeId": 135
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

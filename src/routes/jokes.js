@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import jokeGenerator from '../services/joke-generator.js';
 import jokeGifGenerator from '../services/joke-gif-generator.js';
+import parallelGifGenerator from '../services/joke-gif-parallel.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -93,7 +94,7 @@ router.get('/preview-gif/:slug', async (req, res) => {
   }
 });
 
-// Generate joke GIF collection
+// Generate joke GIF collection (parallel)
 router.post('/generate-gifs/:slug', async (req, res) => {
   try {
     const collectionPath = path.join(collectionsDir, req.params.slug);
@@ -101,28 +102,42 @@ router.post('/generate-gifs/:slug', async (req, res) => {
     const config = JSON.parse(await fs.readFile(configPath, 'utf-8'));
 
     const size = req.body.size || config.size || 50;
+    const useParallel = req.body.parallel !== false; // Default to parallel
 
     config.status = 'generating-gifs';
     await fs.writeFile(configPath, JSON.stringify(config, null, 2));
 
-    const result = await jokeGifGenerator.generateCollection({
-      collectionPath,
-      size,
-      royaltyBps: config.royaltyBps,
-      royaltyAddress: config.royaltyAddress,
-    });
+    let result;
+    if (useParallel) {
+      console.log(`Using parallel generation with worker threads...`);
+      result = await parallelGifGenerator.generateCollectionParallel({
+        collectionPath,
+        size,
+        royaltyBps: config.royaltyBps,
+        royaltyAddress: config.royaltyAddress,
+      });
+    } else {
+      result = await jokeGifGenerator.generateCollection({
+        collectionPath,
+        size,
+        royaltyBps: config.royaltyBps,
+        royaltyAddress: config.royaltyAddress,
+      });
+    }
 
     config.status = 'generated';
     config.generatedSize = result.size;
     config.generatedAt = new Date().toISOString();
     config.format = 'gif';
+    config.generationTime = result.generationTime;
     await fs.writeFile(configPath, JSON.stringify(config, null, 2));
 
     res.json({
-      message: `Generated ${result.size} joke GIFs`,
+      message: `Generated ${result.size} joke GIFs in ${result.generationTime?.toFixed(1) || '?'}s`,
       ...result,
     });
   } catch (error) {
+    console.error('Generation error:', error);
     res.status(500).json({ error: error.message });
   }
 });

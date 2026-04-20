@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #52",
+  "description": "Why do Linux users prefer dark mode?\n\nBecause light attracts bugs.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/52.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/52.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "2"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why do Linux users prefer dark mode?",
+    "punchline": "Because light attracts bugs.",
+    "jokeId": 2
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

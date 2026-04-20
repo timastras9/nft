@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #22",
+  "description": "Why is rm -rf like divorce?\n\nIt's fast, permanent, and you'll regret it.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/22.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/22.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "50"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why is rm -rf like divorce?",
+    "punchline": "It's fast, permanent, and you'll regret it.",
+    "jokeId": 50
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

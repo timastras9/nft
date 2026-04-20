@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #0",
+  "description": "What did the Windows dev say after trying vim for a day?\n\nI miss Clippy telling me how to save a file!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/0.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/0.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "145"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What did the Windows dev say after trying vim for a day?",
+    "punchline": "I miss Clippy telling me how to save a file!",
+    "jokeId": 145
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

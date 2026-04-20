@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #47",
+  "description": "What do you call a Linux user in a Windows shop?\n\nA penguin in a glass house.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/47.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/47.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "26"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What do you call a Linux user in a Windows shop?",
+    "punchline": "A penguin in a glass house.",
+    "jokeId": 26
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

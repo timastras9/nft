@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #49",
+  "description": "How does a Linux user flirt?\n\n‘Hey, wanna grep my heart?’",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/49.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/49.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "89"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "How does a Linux user flirt?",
+    "punchline": "‘Hey, wanna grep my heart?’",
+    "jokeId": 89
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

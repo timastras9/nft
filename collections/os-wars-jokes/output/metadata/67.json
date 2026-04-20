@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #67",
+  "description": "Why did the Linux user switch distros five times this month?\n\nThey’re just compiling a list of 'been there, installed that'!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/67.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/67.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "133"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did the Linux user switch distros five times this month?",
+    "punchline": "They’re just compiling a list of 'been there, installed that'!",
+    "jokeId": 133
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

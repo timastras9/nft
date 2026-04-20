@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #93",
+  "description": "What did the Linux user say after compiling from source for 3 hours?\n\n‘make’ me a sandwich, I’ve earned it!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/93.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/93.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "148"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What did the Linux user say after compiling from source for 3 hours?",
+    "punchline": "‘make’ me a sandwich, I’ve earned it!",
+    "jokeId": 148
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #43",
+  "description": "Why did the Ubuntu user cross the road?\n\nsudo get to the other side",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/43.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/43.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "46"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did the Ubuntu user cross the road?",
+    "punchline": "sudo get to the other side",
+    "jokeId": 46
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

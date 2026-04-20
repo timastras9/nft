@@ -53,13 +53,18 @@ router.post('/upload/:slug', async (req, res) => {
       imagesCID: result.images.cid,
       metadataCID: result.metadata.cid,
       baseURI: result.baseURI,
+      gatewayBaseURI: result.gatewayBaseURI,
       uploadedAt: new Date().toISOString(),
     };
     await fs.writeFile(configPath, JSON.stringify(config, null, 2));
 
     res.json({
       message: 'Collection uploaded to IPFS',
-      ...result,
+      imagesCID: result.images.cid,
+      metadataCID: result.metadata.cid,
+      baseURI: result.baseURI,
+      gatewayBaseURI: result.gatewayBaseURI,
+      previewUrl: `${result.gatewayBaseURI}0.json`,
     });
   } catch (error) {
     res.status(500).json({ error: error.message });

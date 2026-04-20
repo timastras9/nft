@@ -1,0 +1,8 @@
+{
+  "name": "OS Wars: Dev Jokes",
+  "symbol": "LNX",
+  "baseURI": "https://ipfs.nsicorp.org/os-wars-jokes/metadata/",
+  "maxSupply": 1000,
+  "royaltyBps": 500,
+  "mintPrice": "0.05"
+}

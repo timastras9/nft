@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #7",
+  "description": "Why did Clippy get fired?\n\nNobody wanted help writing letters anymore.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/7.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/7.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "13"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did Clippy get fired?",
+    "punchline": "Nobody wanted help writing letters anymore.",
+    "jokeId": 13
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

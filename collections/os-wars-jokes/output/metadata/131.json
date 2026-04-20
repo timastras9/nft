@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #131",
+  "description": "What's a Windows PC's favorite song?\n\n\"Crash\" by Dave Matthews Band.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/131.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/131.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "3"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What's a Windows PC's favorite song?",
+    "punchline": "\"Crash\" by Dave Matthews Band.",
+    "jokeId": 3
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

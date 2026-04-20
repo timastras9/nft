@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #44",
+  "description": "Why did Windows miss the meeting?\n\nIt was stuck in an update loop and couldn't reboot in time!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/44.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/44.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "76"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did Windows miss the meeting?",
+    "punchline": "It was stuck in an update loop and couldn't reboot in time!",
+    "jokeId": 76
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

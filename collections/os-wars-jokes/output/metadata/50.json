@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #50",
+  "description": "What’s the scariest thing for a Linux user during an install?\n\nHearing ‘dependency conflict’—it’s like a horror movie plot!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/50.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/50.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "124"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What’s the scariest thing for a Linux user during an install?",
+    "punchline": "Hearing ‘dependency conflict’—it’s like a horror movie plot!",
+    "jokeId": 124
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

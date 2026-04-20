@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #117",
+  "description": "Why did Windows join a support group?\n\nIt needed help with its constant reboots!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/117.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/117.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "75"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did Windows join a support group?",
+    "punchline": "It needed help with its constant reboots!",
+    "jokeId": 75
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #18",
+  "description": "Why did Windows ask Linux for help with permissions?\n\nIt couldn’t find the ‘sudo’ button in Control Panel!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/18.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/18.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "109"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did Windows ask Linux for help with permissions?",
+    "punchline": "It couldn’t find the ‘sudo’ button in Control Panel!",
+    "jokeId": 109
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

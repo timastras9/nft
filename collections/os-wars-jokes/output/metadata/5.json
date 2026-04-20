@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #5",
+  "description": "Why doesn’t Windows use a package manager like apt?\n\nBecause it prefers to install drama with every update!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/5.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/5.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "117"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why doesn’t Windows use a package manager like apt?",
+    "punchline": "Because it prefers to install drama with every update!",
+    "jokeId": 117
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

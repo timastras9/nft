@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #45",
+  "description": "What's the Windows update philosophy?\n\nSurprise! Time to restart!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/45.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/45.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "31"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What's the Windows update philosophy?",
+    "punchline": "Surprise! Time to restart!",
+    "jokeId": 31
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

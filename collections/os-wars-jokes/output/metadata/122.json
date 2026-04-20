@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #122",
+  "description": "Why does Windows always lose arguments?\n\nIt crashes under pressure with a BSOD!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/122.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/122.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "57"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why does Windows always lose arguments?",
+    "punchline": "It crashes under pressure with a BSOD!",
+    "jokeId": 57
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #24",
+  "description": "What’s the scariest thing in a Windows user’s nightmare?\n\nA Blue Screen of Death with no error code to google!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/24.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/24.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "101"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "What’s the scariest thing in a Windows user’s nightmare?",
+    "punchline": "A Blue Screen of Death with no error code to google!",
+    "jokeId": 101
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #118",
+  "description": "Why is vim like Hotel California?\n\nYou can check out anytime you like, but you can never :wq!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/118.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/118.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "18"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why is vim like Hotel California?",
+    "punchline": "You can check out anytime you like, but you can never :wq!",
+    "jokeId": 18
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

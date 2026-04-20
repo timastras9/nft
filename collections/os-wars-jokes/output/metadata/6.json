@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #6",
+  "description": "Why is the Arch user always tired?\n\nThey've been configuring WiFi since 2015.",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/6.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/6.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "linux"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Neon Green"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "42"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why is the Arch user always tired?",
+    "punchline": "They've been configuring WiFi since 2015.",
+    "jokeId": 42
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}

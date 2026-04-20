@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFT Generator - Collection Manager</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .workflow-container {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .workflow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .workflow-step {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 1rem;
+      border-left: 4px solid var(--border);
+    }
+    .workflow-step.active {
+      border-left-color: var(--primary);
+    }
+    .workflow-step.complete {
+      border-left-color: var(--success);
+    }
+    .workflow-step h4 {
+      margin: 0 0 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .workflow-step .step-status {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .step-number {
+      background: var(--border);
+      color: var(--text);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .workflow-step.complete .step-number {
+      background: var(--success);
+      color: white;
+    }
+    .workflow-step.active .step-number {
+      background: var(--primary);
+      color: white;
+    }
+    .main-panel {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 1.5rem;
+      min-height: 500px;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .preview-image {
+      text-align: center;
+    }
+    .preview-image img {
+      max-width: 100%;
+      max-height: 350px;
+      border-radius: 8px;
+    }
+    .progress-info {
+      background: var(--bg);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+    .url-display {
+      background: var(--bg);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      word-break: break-all;
+    }
+    .url-display label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .url-display code {
+      background: var(--card-bg);
+      padding: 0.5rem;
+      display: block;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1rem;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.5rem;
+      margin-top: 1rem;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .gallery-item {
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .danger-zone {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: rgba(231, 76, 60, 0.1);
+      border: 1px solid var(--error);
+      border-radius: 8px;
+    }
+    .danger-zone h4 {
+      color: var(--error);
+      margin: 0 0 0.5rem 0;
+    }
+    .btn-danger {
+      background: var(--error);
+      color: white;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">NFT Generator</div>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/collections">Collections</a>
+      <a href="/collection" class="active">Manage</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="header-row">
+      <div class="form-group" style="margin: 0; flex: 1; max-width: 400px;">
+        <select id="collectionSelect" onchange="loadCollection()">
+          <option value="">-- Select Collection --</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="workflowContainer" class="workflow-container" style="display: none;">
+      <div class="workflow-steps">
+        <div class="workflow-step" id="step1">
+          <h4><span class="step-number">1</span> Generate GIFs</h4>
+          <div class="step-status" id="step1Status">Not started</div>
+          <div class="form-group" style="margin-top: 0.5rem;">
+            <input type="number" id="generateSize" value="150" min="1" max="10000" style="width: 80px;">
+            <span>NFTs</span>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="generateCollection()" id="generateBtn">Generate</button>
+          <button class="btn btn-secondary btn-sm" onclick="previewRandom()">Preview</button>
+        </div>
+
+        <div class="workflow-step" id="step2">
+          <h4><span class="step-number">2</span> Upload to R2</h4>
+          <div class="step-status" id="step2Status">Waiting for generation</div>
+          <button class="btn btn-primary btn-sm" onclick="uploadToR2()" id="uploadBtn" disabled>Upload</button>
+        </div>
+
+        <div class="workflow-step" id="step3">
+          <h4><span class="step-number">3</span> Deploy Contract</h4>
+          <div class="step-status" id="step3Status">Waiting for upload</div>
+          <div class="form-group" style="margin-top: 0.5rem;">
+            <input type="text" id="symbol" placeholder="OSWARS" maxlength="8" style="width: 80px;">
+            <input type="number" id="mintPrice" value="0.01" min="0" step="0.001" style="width: 80px;">
+            <span>ETH</span>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="prepareDeployment()" id="deployBtn" disabled>Deploy</button>
+        </div>
+
+        <div class="danger-zone">
+          <h4>Danger Zone</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+            Delete this collection and all generated files
+          </p>
+          <button class="btn btn-danger btn-sm" onclick="deleteCollection()">Delete Collection</button>
+        </div>
+      </div>
+
+      <div class="main-panel">
+        <div id="collectionStats" class="stats-row">
+          <div class="stat-item">
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Total Jokes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="statGenerated">0</div>
+            <div class="stat-label">Generated</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="statStatus">-</div>
+            <div class="stat-label">Status</div>
+          </div>
+        </div>
+
+        <div id="previewSection">
+          <h3>Preview</h3>
+          <div class="preview-grid">
+            <div class="preview-image">
+              <div id="previewArea">
+                <p style="color: var(--text-muted);">Click "Preview" to see a random NFT</p>
+              </div>
+            </div>
+            <div class="preview-info">
+              <div id="previewTraits"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="gallerySection" style="display: none;">
+          <h3>Generated GIFs <span id="galleryCount"></span></h3>
+          <div id="galleryGrid" class="gallery-grid"></div>
+        </div>
+
+        <div id="progressSection" class="progress-info" style="display: none;">
+          <h4 id="progressTitle">Working...</h4>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+          <div id="progressText">Starting...</div>
+        </div>
+
+        <div id="urlSection" class="url-display" style="display: none;">
+          <label>Collection URLs (for OpenSea)</label>
+          <div>
+            <strong>Base URI:</strong>
+            <code id="baseURI"></code>
+          </div>
+          <div>
+            <strong>Sample GIF:</strong>
+            <code><a id="sampleGIF" href="#" target="_blank"></a></code>
+          </div>
+          <div>
+            <strong>Sample Metadata:</strong>
+            <code><a id="sampleMeta" href="#" target="_blank"></a></code>
+          </div>
+        </div>
+
+        <div id="deployCommand" class="url-display" style="display: none;">
+          <label>Deploy Command</label>
+          <code id="commandText"></code>
+          <button class="btn btn-secondary btn-sm" onclick="copyCommand()">Copy</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentSlug = '';
+    let collectionConfig = {};
+    let generationInterval = null;
+
+    document.addEventListener('DOMContentLoaded', loadCollectionsList);
+
+    async function loadCollectionsList() {
+      try {
+        const res = await fetch('/api/collection');
+        const data = await res.json();
+        const select = document.getElementById('collectionSelect');
+        data.collections.forEach(c => {
+          const option = document.createElement('option');
+          option.value = c.slug;
+          option.textContent = c.name || c.slug;
+          select.appendChild(option);
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const collection = params.get('collection');
+        if (collection) {
+          select.value = collection;
+          loadCollection();
+        }
+      } catch (error) {
+        console.error('Failed to load collections:', error);
+      }
+    }
+
+    async function loadCollection() {
+      currentSlug = document.getElementById('collectionSelect').value;
+      if (!currentSlug) {
+        document.getElementById('workflowContainer').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('workflowContainer').style.display = 'grid';
+
+      try {
+        const configRes = await fetch(`/api/collection/${currentSlug}`);
+        collectionConfig = await configRes.json();
+
+        const jokesRes = await fetch(`/api/jokes/list/${currentSlug}`);
+        const jokesData = await jokesRes.json();
+
+        document.getElementById('statTotal').textContent = jokesData.jokes?.length || 0;
+        document.getElementById('statGenerated').textContent = collectionConfig.generatedSize || 0;
+        document.getElementById('statStatus').textContent = collectionConfig.status || 'created';
+
+        updateWorkflowSteps();
+        loadGallery();
+
+        if (collectionConfig.status === 'uploaded' || collectionConfig.baseURI) {
+          showUploadedURLs();
+        }
+
+      } catch (error) {
+        console.error('Failed to load collection:', error);
+      }
+    }
+
+    async function loadGallery() {
+      const gallerySection = document.getElementById('gallerySection');
+      const galleryGrid = document.getElementById('galleryGrid');
+      const galleryCount = document.getElementById('galleryCount');
+
+      try {
+        const res = await fetch(`/api/collection/${currentSlug}`);
+        const data = await res.json();
+
+        // Check for generated files
+        const imagesPath = `/collections/${currentSlug}/output/images`;
+
+        // Use a simpler approach - show first N generated
+        const count = data.generatedSize || collectionConfig.generatedSize || 0;
+
+        if (count > 0) {
+          gallerySection.style.display = 'block';
+          galleryCount.textContent = `(${count})`;
+
+          // Show first 20 as thumbnails
+          const showCount = Math.min(count, 20);
+          let html = '';
+          for (let i = 0; i < showCount; i++) {
+            html += `<div class="gallery-item">
+              <img src="https://ipfs.nsicorp.org/${currentSlug}/images/${i}.gif"
+                   onerror="this.src='/api/jokes/preview-image/${currentSlug}/${i}'"
+                   alt="NFT #${i}">
+            </div>`;
+          }
+          if (count > 20) {
+            html += `<div class="gallery-item" style="display: flex; align-items: center; justify-content: center; height: 150px;">
+              <span>+${count - 20} more</span>
+            </div>`;
+          }
+          galleryGrid.innerHTML = html;
+        } else {
+          gallerySection.style.display = 'none';
+        }
+      } catch (error) {
+        gallerySection.style.display = 'none';
+      }
+    }
+
+    function updateWorkflowSteps() {
+      const status = collectionConfig.status || 'created';
+
+      const step1 = document.getElementById('step1');
+      const step1Status = document.getElementById('step1Status');
+      if (collectionConfig.generatedSize > 0) {
+        step1.classList.add('complete');
+        step1Status.textContent = `${collectionConfig.generatedSize} GIFs generated`;
+      } else {
+        step1.classList.remove('complete');
+        step1Status.textContent = 'Not started';
+      }
+
+      const step2 = document.getElementById('step2');
+      const step2Status = document.getElementById('step2Status');
+      const uploadBtn = document.getElementById('uploadBtn');
+      if (status === 'uploaded' || collectionConfig.baseURI) {
+        step2.classList.add('complete');
+        step2Status.textContent = 'Uploaded to R2';
+        uploadBtn.disabled = true;
+      } else if (collectionConfig.generatedSize > 0) {
+        step2.classList.remove('complete');
+        step2Status.textContent = 'Ready to upload';
+        uploadBtn.disabled = false;
+      } else {
+        step2.classList.remove('complete');
+        step2Status.textContent = 'Waiting for generation';
+        uploadBtn.disabled = true;
+      }
+
+      const step3 = document.getElementById('step3');
+      const step3Status = document.getElementById('step3Status');
+      const deployBtn = document.getElementById('deployBtn');
+      if (status === 'deployed') {
+        step3.classList.add('complete');
+        step3Status.textContent = 'Contract deployed';
+        deployBtn.disabled = true;
+      } else if (status === 'uploaded' || collectionConfig.baseURI) {
+        step3.classList.remove('complete');
+        step3Status.textContent = 'Ready to deploy';
+        deployBtn.disabled = false;
+      } else {
+        step3.classList.remove('complete');
+        step3Status.textContent = 'Waiting for upload';
+        deployBtn.disabled = true;
+      }
+    }
+
+    function showUploadedURLs() {
+      const baseURI = collectionConfig.baseURI || `https://ipfs.nsicorp.org/${currentSlug}/metadata/`;
+      const imagesBase = `https://ipfs.nsicorp.org/${currentSlug}/images/`;
+
+      document.getElementById('baseURI').textContent = baseURI;
+
+      const sampleGIF = document.getElementById('sampleGIF');
+      sampleGIF.href = imagesBase + '0.gif';
+      sampleGIF.textContent = imagesBase + '0.gif';
+
+      const sampleMeta = document.getElementById('sampleMeta');
+      sampleMeta.href = baseURI + '0.json';
+      sampleMeta.textContent = baseURI + '0.json';
+
+      document.getElementById('urlSection').style.display = 'block';
+    }
+
+    async function previewRandom() {
+      if (!currentSlug) return;
+
+      const previewArea = document.getElementById('previewArea');
+      previewArea.innerHTML = '<p>Loading preview...</p>';
+
+      try {
+        const res = await fetch(`/api/jokes/preview-gif/${currentSlug}`);
+        const data = await res.json();
+
+        if (data.error) {
+          previewArea.innerHTML = `<p style="color: var(--error)">${data.error}</p>`;
+          return;
+        }
+
+        previewArea.innerHTML = `<img src="${data.gif}" alt="Preview">`;
+
+        document.getElementById('previewTraits').innerHTML = `
+          <div style="background: var(--bg); padding: 1rem; border-radius: 8px;">
+            <p><strong>Setup:</strong> ${data.setup}</p>
+            <p><strong>Punchline:</strong> ${data.punchline}</p>
+          </div>
+          <div style="margin-top: 0.5rem;">
+            ${data.traits.map(t => `<span class="trait-tag">${t.trait_type}: ${t.value}</span>`).join(' ')}
+          </div>
+        `;
+      } catch (error) {
+        previewArea.innerHTML = '<p style="color: var(--error)">Failed to load preview</p>';
+      }
+    }
+
+    async function generateCollection() {
+      if (!currentSlug) return;
+
+      const size = parseInt(document.getElementById('generateSize').value);
+      if (!confirm(`Generate ${size} GIFs? This may take 2-3 minutes.`)) return;
+
+      showProgress('Generating GIFs...', 'Starting...');
+      document.getElementById('generateBtn').disabled = true;
+
+      try {
+        const res = await fetch(`/api/jokes/generate-gifs/${currentSlug}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ size }),
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+          alert('Error: ' + data.error);
+        } else {
+          hideProgress();
+          alert(`Generated ${data.size} GIFs in ${data.generationTime?.toFixed(1) || '?'}s!`);
+          loadCollection();
+        }
+      } catch (error) {
+        alert('Generation failed: ' + error.message);
+      } finally {
+        hideProgress();
+        document.getElementById('generateBtn').disabled = false;
+      }
+    }
+
+    async function uploadToR2() {
+      if (!currentSlug) return;
+
+      if (!confirm('Upload collection to Cloudflare R2? This may take 1-2 minutes.')) return;
+
+      showProgress('Uploading to R2...', 'Starting upload...');
+      document.getElementById('uploadBtn').disabled = true;
+
+      try {
+        const res = await fetch(`/api/r2/upload/${currentSlug}`, {
+          method: 'POST',
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+          alert('Error: ' + data.error);
+        } else {
+          hideProgress();
+          alert(`Uploaded ${data.imagesUploaded} images and ${data.metadataUploaded} metadata files!`);
+          collectionConfig.status = 'uploaded';
+          collectionConfig.baseURI = data.baseURI;
+          updateWorkflowSteps();
+          showUploadedURLs();
+          loadGallery();
+        }
+      } catch (error) {
+        alert('Upload failed: ' + error.message);
+      } finally {
+        hideProgress();
+      }
+    }
+
+    async function prepareDeployment() {
+      const symbol = document.getElementById('symbol').value || 'OSWARS';
+      const mintPrice = document.getElementById('mintPrice').value;
+
+      try {
+        const res = await fetch(`/api/deploy/deploy/${currentSlug}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ symbol, mintPrice }),
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+          alert('Error: ' + data.error);
+        } else {
+          document.getElementById('commandText').textContent = data.command;
+          document.getElementById('deployCommand').style.display = 'block';
+        }
+      } catch (error) {
+        alert('Failed to prepare deployment');
+      }
+    }
+
+    async function deleteCollection() {
+      if (!currentSlug) return;
+
+      if (!confirm(`DELETE collection "${currentSlug}"? This will remove ALL generated files and cannot be undone!`)) return;
+      if (!confirm(`Are you REALLY sure? Type the collection name to confirm.`)) return;
+
+      const confirmName = prompt(`Type "${currentSlug}" to confirm deletion:`);
+      if (confirmName !== currentSlug) {
+        alert('Collection name did not match. Deletion cancelled.');
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/collection/${currentSlug}`, {
+          method: 'DELETE',
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+          alert('Error: ' + data.error);
+        } else {
+          alert('Collection deleted!');
+          window.location.href = '/collection';
+        }
+      } catch (error) {
+        alert('Delete failed: ' + error.message);
+      }
+    }
+
+    function showProgress(title, text) {
+      document.getElementById('progressTitle').textContent = title;
+      document.getElementById('progressText').textContent = text;
+      document.getElementById('progressSection').style.display = 'block';
+    }
+
+    function hideProgress() {
+      document.getElementById('progressSection').style.display = 'none';
+    }
+
+    function copyCommand() {
+      const command = document.getElementById('commandText').textContent;
+      navigator.clipboard.writeText(command).then(() => {
+        alert('Command copied!');
+      });
+    }
+  </script>
+</body>
+</html>

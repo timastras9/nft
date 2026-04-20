@@ -1,0 +1,35 @@
+{
+  "name": "OS Wars Joke #132",
+  "description": "Why did Windows fail as a stand-up comedian?\n\nEvery punchline ended with a Blue Screen of Death!",
+  "image": "https://ipfs.nsicorp.org/os-wars-jokes/images/132.gif",
+  "animation_url": "https://ipfs.nsicorp.org/os-wars-jokes/images/132.gif",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "microsoft"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cyber Blue"
+    },
+    {
+      "trait_type": "Joke ID",
+      "value": "100"
+    },
+    {
+      "trait_type": "Format",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Cyberpunk"
+    }
+  ],
+  "properties": {
+    "setup": "Why did Windows fail as a stand-up comedian?",
+    "punchline": "Every punchline ended with a Blue Screen of Death!",
+    "jokeId": 100
+  },
+  "seller_fee_basis_points": 500,
+  "fee_recipient": ""
+}
